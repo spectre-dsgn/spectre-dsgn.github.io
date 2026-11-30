@@ -78,10 +78,38 @@ kbd{font-family:var(--font-mono);font-size:10.5px;border:1px solid var(--line);b
 .banner input{background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:6px 10px;min-width:0;flex:1 1 180px}
 
 .segbar{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px;box-shadow:var(--shadow)}
-.seg{flex:1 1 0;border:0;background:none;padding:9px 12px;border-radius:9px;cursor:pointer;color:var(--muted);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
-.seg:hover{color:var(--ink)}
-.seg[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.seg .n{font-family:var(--font-mono);font-size:11.5px;font-weight:500;opacity:.8}
+.segbar .seg{flex:1 1 0;border:0;background:none;padding:9px 12px;border-radius:9px;cursor:pointer;color:var(--muted);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.segbar .seg:hover{color:var(--ink)}
+.segbar .seg[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.segbar .seg .n{font-family:var(--font-mono);font-size:11.5px;font-weight:500;opacity:.8}
+.plan{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.plan .goal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0;flex:1 1 300px}
+.plan .goal b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.plan select{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:2px 6px;font-size:12.5px}
+.bar{flex:1 1 120px;min-width:80px;height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.goal.done .bar i{background:var(--ok)}
+.plan .due-n{font-size:13px;color:var(--muted)}
+.plan .due-n b{color:var(--warn);font-variant-numeric:tabular-nums}
+.fu{display:flex;flex-direction:column;gap:12px}
+.fu-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.fu-top b{font-size:13.5px;font-weight:600}
+.fu .msg.small{margin-top:0}
+.team{display:flex;flex-direction:column;gap:14px}
+.team .how-lead{margin:0}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.tbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.tbox h3{margin:0 0 10px;font-size:15px}
+.tscroll{overflow-x:auto}
+table.tt{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.tt th{font-family:var(--font-mono);font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tt td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tt th:first-child,.tt td:first-child{text-align:left;white-space:normal}
+.tt tr:last-child td{border-bottom:0}
+.tt td.bad{color:var(--bad);font-weight:600}
+.tt td.good{color:var(--ok);font-weight:600}
+.tstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.tstats .stat{cursor:default}
 .svcs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .svc{font-size:11px;line-height:1.5;padding:0 7px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .svc.big{font-size:12.5px;padding:2px 10px;color:var(--ink)}
@@ -219,8 +247,10 @@ ul.pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
   .back{display:inline-flex}
   .kbd-hint{display:none}
   .filters select{flex:1 1 28%;min-width:0}
-  .seg{padding:8px 6px;font-size:13px;gap:5px}
+  .segbar .seg{padding:8px 6px;font-size:13px;gap:5px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tgrid{grid-template-columns:minmax(0,1fr)}
+  .plan #btn-next{flex:1 1 100%;justify-content:center}
   .two{grid-template-columns:minmax(0,1fr)}
   .fgrid{grid-template-columns:minmax(0,1fr)}
 }
@@ -234,6 +264,7 @@ ul.pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
     <div class="tabs" role="tablist" aria-label="Разделы">
       <button class="tab" role="tab" id="tab-base" data-tab="base" aria-selected="true">База</button>
       <button class="tab" role="tab" id="tab-how" data-tab="how" aria-selected="false">Как работать</button>
+      <button class="tab" role="tab" id="tab-team" data-tab="team" aria-selected="false" hidden>Команда</button>
     </div>
     <div class="actions">
       <button class="btn" id="btn-export" type="button">Экспорт CSV</button>
@@ -243,6 +274,7 @@ ul.pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
   <div class="banner" id="banner" hidden></div>
 
   <main id="view-base">
+    <section class="plan" id="plan" aria-label="План на сегодня"></section>
     <nav class="segbar" id="segbar" aria-label="Направление"></nav>
     <section class="stats" id="stats" aria-label="Сводка"></section>
     <nav class="chips" id="chips" aria-label="Фильтр по статусу"></nav>
@@ -265,6 +297,7 @@ ul.pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
   </main>
 
   <main id="view-how" hidden></main>
+  <main id="view-team" hidden></main>
 </div>
 
 <div class="overlay" id="overlay" hidden>
@@ -386,7 +419,11 @@ function pickWork(l){
   if(/логотип|айдентик|фирменн/i.test(t))return"identity";
   return null;
 }
-const shortName=l=>String(l.name||"").replace(/\s*\([^)]*\)/g,"").replace(/\s*\|.*$/,"").trim().slice(0,24);
+const shortName=l=>{
+  let s=String(l.name||"").replace(/\s*\([^)]*\)/g,"").replace(/\s*\|.*$/,"").split(/\s+[—–-]\s+|,|:/)[0].trim();
+  if(s.length>28)s=s.slice(0,28).replace(/\s+\S*$/,"");
+  return s.replace(/[\s,.;:—–-]+$/,"");
+};
 function conceptLine(l,c,w){
   const lang=(l.pitch_lang||"RU").toUpperCase(),ru=lang==="RU",nm=shortName(l);
   if(lang==="UK"){
@@ -516,7 +553,7 @@ function renderList(){
   const v=visible(),el=$("list");
   if(!S.loaded){el.innerHTML='<div class="empty"><b>Загружаю базу</b>Лиды появятся через секунду.</div>';return}
   if(!S.leads.length){el.innerHTML='<div class="empty"><b>База пока пуста</b>Нажмите «+ Лид», чтобы добавить первого.</div>';return}
-  const head='<div class="list-head"><span>Показано '+v.length+' из '+base().length+'</span><span class="kbd-hint"><kbd>↑</kbd> <kbd>↓</kbd> листать · <kbd>/</kbd> поиск · <kbd>C</kbd> копировать</span></div>';
+  const head='<div class="list-head"><span>Показано '+v.length+' из '+base().length+'</span><span class="kbd-hint"><kbd>↑</kbd> <kbd>↓</kbd> листать · <kbd>/</kbd> поиск · <kbd>C</kbd> копировать · <kbd>N</kbd> следующий</span></div>';
   if(!v.length){el.innerHTML=head+'<div class="empty"><b>Ничего не найдено</b>Сбросьте фильтры или измените запрос.</div>';return}
   el.innerHTML=head+v.map(l=>{
     const st=l.status||"new",need=arr(l.needs)[0]||"",cc=CC[l.country]||"";
@@ -580,6 +617,7 @@ function renderDetail(force){
      (l.caveat?'<div class="warnbox"><b>Проверьте перед отправкой</b>'+esc(l.caveat)+'</div>':'')+
      '<div class="gen" id="d-gen" hidden><label class="hint" for="g-lang">Язык</label><input id="g-lang" value="'+esc(l.pitch_lang==="RU"?"русский":"English")+'"><button type="button" class="btn small" id="g-run">Новый вариант (ИИ)</button><button type="button" class="btn small" id="g-stop" hidden>Стоп</button></div>'+
      '<div class="gen-out" id="g-out"></div></section>'+
+   followHtml(l)+
    conceptHtml(l)+
    '<div class="sec two"><div><h4>Что им нужно</h4>'+(needs.length?'<ul class="pts">'+needs.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ul>':'<span class="hint">Пока не заполнено</span>')+'</div>'+
    '<div><h4>Что предложить</h4>'+(offer.length?'<ul class="pts">'+offer.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ul>':'<span class="hint">Пока не заполнено</span>')+'</div></div>'+
@@ -591,8 +629,115 @@ function renderDetail(force){
   fillNames();
 }
 
+/* ---------- day plan and next lead ---------- */
+const GOALS=[10,15,20,25,30,40,50];
+const lsr=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(_){return d}};
+const lsw=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+function dayLog(){const d=lsr("spectre-leads-day",null);return d&&d.date===today()&&Array.isArray(d.ids)?d:{date:today(),ids:[]}}
+function logContacted(id){const d=dayLog();if(!d.ids.includes(id)){d.ids.push(id);lsw("spectre-leads-day",d)}}
+const takenByOther=l=>!!ownerText(l)&&!isMine(l);
+function myDue(){return base().filter(l=>isDue(l)&&!takenByOther(l)&&(!hasIdentity()||isMine(l)||byMe(l)))}
+function renderPlan(){
+  const el=$("plan");if(!el)return;
+  if(!S.loaded||!S.leads.length){el.hidden=true;return}
+  el.hidden=false;
+  const goal=Number(lsr("spectre-leads-goal",20))||20;
+  const n=dayLog().ids.filter(id=>S.leads.some(l=>l.id===id&&(l.status||"new")!=="new")).length;
+  const due=myDue().length,pct=Math.min(100,Math.round(100*n/goal));
+  const goals=GOALS.includes(goal)?GOALS:GOALS.concat(goal).sort((a,b)=>a-b);
+  el.innerHTML='<div class="goal'+(n>=goal?' done':'')+'"><span>Сегодня написали</span><b>'+n+'</b><label class="hint" for="plan-goal">из</label>'+
+    '<select id="plan-goal" aria-label="Цель на день">'+goals.map(g=>'<option value="'+g+'"'+(g===goal?' selected':'')+'>'+g+'</option>').join("")+'</select>'+
+    '<span class="bar" role="img" aria-label="Выполнено '+pct+'%"><i style="width:'+pct+'%"></i></span>'+(n>=goal?'<span class="pill ok">План выполнен</span>':'')+'</div>'+
+    '<span class="due-n">Повторных на сегодня: <b>'+due+'</b></span>'+
+    '<button type="button" class="btn primary" id="btn-next" title="Клавиша N">Следующий лид →</button>';
+}
+function nextLead(){
+  const due=myDue().filter(l=>l.id!==S.sel).sort((a,b)=>dueIn(a)-dueIn(b)||(b.fit||0)-(a.fit||0));
+  const fresh=visible().filter(l=>(l.status||"new")==="new"&&!takenByOther(l)&&l.id!==S.sel);
+  const l=due[0]||fresh[0];
+  if(!l){toast("В этом направлении и фильтрах новых лидов нет");return}
+  if(!passStatus(l)){S.fStatus="";renderStats();renderChips()}
+  select(l.id,"click");
+  toast(isDue(l)?"Пора написать повторно: "+l.name:"Новый лид: "+l.name);
+}
+
+/* ---------- follow-up templates ---------- */
+const FU={
+ RU:{
+  t2:"Добрый день! Возвращаюсь к своему прошлому сообщению. {concept}Если откликается, на днях пришлю демо-версию уже под вас, это бесплатно.",
+  t3:"Добрый день! Напомню о себе последний раз, не хочу надоедать. Демо-версию для «{name}» можем сделать за пару дней: вы просто посмотрите и решите, нужно ли это. Если сейчас не время, напишите, вернусь позже.",
+  replied:"Спасибо, что ответили! Чтобы демо получилось точным, подскажите две вещи: что для вас сейчас главное (больше заявок, удобная запись, сильная подача) и есть ли материалы, которые точно нужно использовать: логотип, фото, цены. Остальное соберём сами.",
+  demo:"Добрый день! Успели посмотреть демо-версию? Интересно ваше мнение: что нравится, что поменять. Если всё устраивает, расскажу, как быстро это запустить и сколько будет стоить.",
+  lost:"Добрый день! Мы писали вам пару недель назад насчёт «{name}». Если вопрос стал актуальнее, предложение с бесплатной демо-версией в силе, могу прислать её на днях."},
+ UK:{
+  t2:"Вітаю! Повертаюся до свого попереднього повідомлення. {concept}Якщо відгукується, найближчими днями надішлю демо-версію саме під вас, це безкоштовно.",
+  t3:"Вітаю! Нагадаю про себе востаннє, не хочу набридати. Демо-версію для «{name}» можемо зробити за кілька днів: ви просто подивитеся і вирішите, чи це потрібно. Якщо зараз не час, напишіть, повернуся пізніше.",
+  replied:"Дякую, що відповіли! Щоб демо вийшло точним, підкажіть дві речі: що для вас зараз головне (більше заявок, зручний запис, сильна подача) і чи є матеріали, які точно треба використати: логотип, фото, ціни. Решту зберемо самі.",
+  demo:"Вітаю! Встигли подивитися демо-версію? Цікава ваша думка: що подобається, що змінити. Якщо все влаштовує, розповім, як швидко це запустити і скільки коштуватиме.",
+  lost:"Вітаю! Ми писали вам кілька тижнів тому щодо «{name}». Якщо питання стало актуальнішим, пропозиція з безкоштовною демо-версією в силі, можу надіслати її найближчими днями."},
+ EN:{
+  t2:"Hi! Following up on my previous message. {concept}If it resonates, I can send you a demo made for your business in the next few days, free of charge.",
+  t3:"Hi! One last nudge, I don't want to crowd your inbox. We can put together a demo for {name} in a couple of days: you take a look and decide if it's useful. If now isn't the right time, just let me know and I'll check back later.",
+  replied:"Thanks for getting back to me! To make the demo spot-on, could you tell me two things: what matters most right now (more enquiries, easier booking, a stronger look), and whether there's anything we must use, like your logo, photos or prices. We'll take care of the rest.",
+  demo:"Hi! Did you get a chance to look at the demo? I'd love your take: what works and what you'd change. If you're happy with it, I'll walk you through how quickly we can launch and what it would cost.",
+  lost:"Hi! We messaged you a few weeks ago about {name}. If it's become more relevant, the offer of a free demo still stands, and I can send it over in the next few days."}
+};
+function followUps(l){
+  const st=l.status||"new";if(st==="new"||st==="won")return[];
+  const raw=String(l.pitch_lang||"RU").toUpperCase(),g=FU[raw]?raw:"EN",T=FU[g];
+  const c=pickConcept(l),w=pickWork(l);
+  const cl=(c||w)?conceptLine(Object.assign({},l,{pitch_lang:g}),c,w)+" ":"";
+  const f=s=>s.replace(/\{name\}/g,shortName(l)||l.name).replace("{concept}",cl);
+  if(st==="contacted")return[["Через 3 дня, если молчат",f(T.t2)],["Через 7 дней, последнее напоминание",f(T.t3)]];
+  if(st==="replied")return[["Когда ответили: собрать вводные для демо",f(T.replied)]];
+  if(st==="demo")return[["Через 2–3 дня после демо",f(T.demo)]];
+  return[["Через месяц, если сказали «не сейчас»",f(T.lost)]];
+}
+function followHtml(l){
+  const v=followUps(l);if(!v.length)return"";
+  const other=!FU[String(l.pitch_lang||"RU").toUpperCase()];
+  return sec("Повторное сообщение",'<div class="fu">'+v.map(([t,x])=>'<div class="fu-item"><div class="fu-top"><b>'+esc(t)+'</b><button type="button" class="btn small" data-copy="'+esc(x)+'">Скопировать</button></div><div class="msg small">'+esc(x)+'</div></div>').join("")+'</div>'+
+    (other?'<div class="hint" style="margin-top:6px">Шаблон на английском. Если клиент пишет на другом языке, переведите перед отправкой.</div>':''));
+}
+
+/* ---------- team view (owner) ---------- */
+const SENT=["contacted","replied","demo","won","lost"],ANSW=["replied","demo","won"];
+function tally(list){const c={};list.forEach(l=>{const s=l.status||"new";c[s]=(c[s]||0)+1});const sent=SENT.reduce((a,k)=>a+(c[k]||0),0),ans=ANSW.reduce((a,k)=>a+(c[k]||0),0);return{c,sent,ans,rate:sent?Math.round(100*ans/sent):null}}
+const pct=r=>r===null?"—":r+"%";
+function fmtStamp(t){if(!t)return"—";const d=new Date(t);return isNaN(d)?"—":String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function groupTable(title,rows,first){
+  const body=rows.filter(r=>r.t.sent).sort((a,b)=>(b.t.rate??-1)-(a.t.rate??-1)||b.t.sent-a.t.sent);
+  if(!body.length)return"";
+  return'<div class="tbox"><h3>'+esc(title)+'</h3><div class="tscroll"><table class="tt"><thead><tr><th>'+esc(first)+'</th><th>Написали</th><th>Ответили</th><th>Сделки</th><th>Отвечают</th></tr></thead><tbody>'+
+    body.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+r.t.sent+'</td><td>'+r.t.ans+'</td><td>'+(r.t.c.won||0)+'</td><td'+(r.t.rate>=25?' class="good"':'')+'>'+pct(r.t.rate)+'</td></tr>').join("")+'</tbody></table></div></div>';
+}
+function renderTeam(){
+  const el=$("view-team");if(!el)return;
+  const L=S.leads,act=L.filter(l=>(l.status||"new")!=="new"||ownerText(l));
+  const lead='<p class="how-lead">Сводка по всей базе, без учёта переключателя направлений. Обновляется сама вместе со статусами.</p>';
+  if(!act.length){el.innerHTML='<div class="team">'+lead+'<div class="empty"><b>Пока пусто</b>Когда менеджеры начнут брать лидов и менять статусы, здесь появится статистика по каждому.</div></div>';return}
+  const all=tally(L),over=L.filter(l=>{const n=dueIn(l);return n!==null&&n<0}).length;
+  const tiles=[["Написали",all.sent],["Ответили",all.ans],["Отвечают",pct(all.rate)],["Сделки",all.c.won||0],["Просрочено",over]];
+  const by={};
+  act.forEach(l=>{const m=mgrOf(l),k=m.key||"";const r=by[k]=by[k]||{html:k?m.html:'<span class="hint">без менеджера</span>',list:[],owned:0,over:0,last:0};
+    r.list.push(l);if(m.owned)r.owned++;const n=dueIn(l);if(n!==null&&n<0)r.over++;r.last=Math.max(r.last,stamp(l))});
+  const mrows=Object.values(by).map(r=>Object.assign(r,{t:tally(r.list)})).sort((a,b)=>b.t.sent-a.t.sent||b.owned-a.owned);
+  const mt='<div class="tbox"><h3>Менеджеры</h3><div class="tscroll"><table class="tt"><thead><tr><th>Менеджер</th><th>Взял</th><th>Ждут ответа</th><th>Ответили</th><th>Демо</th><th>Сделки</th><th>Отказы</th><th>Отвечают</th><th>Просрочено</th><th>Последнее</th></tr></thead><tbody>'+
+    mrows.map(r=>{const c=r.t.c;return'<tr><td>'+r.html+'</td><td>'+r.owned+'</td><td>'+(c.contacted||0)+'</td><td>'+(c.replied||0)+'</td><td>'+(c.demo||0)+'</td><td>'+(c.won||0)+'</td><td>'+(c.lost||0)+'</td><td>'+pct(r.t.rate)+'</td><td'+(r.over?' class="bad"':'')+'>'+r.over+'</td><td>'+fmtStamp(r.last)+'</td></tr>'}).join("")+'</tbody></table></div></div>';
+  const segRows=SEGS.filter(([v])=>v).map(([v,t])=>({name:t,t:tally(L.filter(l=>segOf(l)===v))}));
+  const svcRows=SERVICES.map(([n])=>({name:n,t:tally(L.filter(l=>servicesOf(l).includes(n)))}));
+  const cats={};L.forEach(l=>{const k=pickConcept(l)||"other";(cats[k]=cats[k]||[]).push(l)});
+  const nicheRows=Object.keys(cats).map(k=>({name:CONCEPTS[k]||"Другое",t:tally(cats[k])}));
+  const tables=[groupTable("Направления",segRows,"Направление"),groupTable("Услуги: где отвечают чаще",svcRows,"Услуга"),groupTable("Ниши: где отвечают чаще",nicheRows,"Ниша")].join("");
+  el.innerHTML='<div class="team">'+lead+
+    '<div class="tstats">'+tiles.map(([k,v],i)=>'<div class="stat'+(i===4&&v?' hot':'')+'"><b>'+v+'</b><span>'+k+'</span></div>').join("")+'</div>'+
+    mt+(tables?'<div class="tgrid">'+tables+'</div>':'')+'</div>';
+  fillNames();
+}
+
 /* ---------- actions ---------- */
 function setStatus(l,st){
+  if(st==="contacted")logContacted(l.id);
   const patch={status:st};
   if(["won","lost"].includes(st)){if(l.next)patch.next=""}
   else if(WORKING.includes(st)){const n=dueIn(l);if(n===null||n<=0){patch.next=addDays(st==="replied"?2:3);toast("Напоминание: написать снова "+dm(patch.next))}}
@@ -621,7 +766,7 @@ function onNotes(e){
 
 /* ---------- how-to tab ---------- */
 const HOW=[
- ["Как работать с базой",["Самый верхний переключатель делит базу на два направления: «Укр / Ру» (пишем на украинском или русском) и «Зарубежные» (пишем на английском или языке страны). Выбор запоминается. Фильтр «Все услуги» показывает лидов под конкретную услугу: сайт, лендинг, автоматизация, монтаж Reels и т. д.","Сверху счётчики и фильтры по статусам. «Написать сегодня» показывает всех, кому пора написать повторно; просроченные помечены красным.","Статус меняйте кнопками в карточке. «Написали» сам ставит напоминание через 3 дня, «Ответили» через 2. Дату можно поменять или убрать.","«Взять себе», чтобы двое не писали одному клиенту. Фильтр «Мои» показывает ваших лидов.","Блок «Какой концепт показать»: прямая ссылка на подходящий концепт и готовая фраза для второго сообщения.","Клавиши: ↑ ↓ (или J K) переключают лидов, / открывает поиск, C копирует текст сообщения, Esc закрывает окно.","Жёлтый блок «Проверьте перед отправкой»: что не подтверждено. Прочитайте его до отправки."]],
+ ["Как работать с базой",["Полоса «Сегодня написали» сверху: ваш план на день. Цель выберите сами, счётчик растёт, когда вы ставите статус «Написали». Кнопка «Следующий лид» (клавиша N) сначала открывает ваших клиентов, которым пора написать повторно, потом лучший новый лид в выбранном направлении, которого никто не взял.","В карточке блок «Повторное сообщение»: готовый текст на языке клиента. Для «Написали» два варианта (через 3 и через 7 дней), для «Ответили», «Демо отправлено» и «Отказ» свой. Скопируйте и при необходимости поправьте под переписку.","Самый верхний переключатель делит базу на два направления: «Укр / Ру» (пишем на украинском или русском) и «Зарубежные» (пишем на английском или языке страны). Выбор запоминается. Фильтр «Все услуги» показывает лидов под конкретную услугу: сайт, лендинг, автоматизация, монтаж Reels и т. д.","Сверху счётчики и фильтры по статусам. «Написать сегодня» показывает всех, кому пора написать повторно; просроченные помечены красным.","Статус меняйте кнопками в карточке. «Написали» сам ставит напоминание через 3 дня, «Ответили» через 2. Дату можно поменять или убрать.","«Взять себе», чтобы двое не писали одному клиенту. Фильтр «Мои» показывает ваших лидов.","Блок «Какой концепт показать»: прямая ссылка на подходящий концепт и готовая фраза для второго сообщения.","Клавиши: ↑ ↓ (или J K) переключают лидов, / открывает поиск, C копирует текст сообщения, Esc закрывает окно.","Жёлтый блок «Проверьте перед отправкой»: что не подтверждено. Прочитайте его до отправки."]],
  ["Сигналы, что человеку нужна ваша услуга",["Скоро открытие или недавно открылись: нет логотипа, сайта, прайса.","Вместо сайта ссылка на Linktree, Taplink или WhatsApp в шапке профиля.","Запись и заказы идут вручную в директе или по телефону.","Сайт без цены, без мобильной версии, с битыми ссылками и опечатками.","Открыли вторую точку или франшизу, а сайт описывает одну.","Публичная заявка на площадке: ищут разработчика бота, дизайнера, моушн-дизайнера."]],
  ["Первое сообщение",["До 80 слов, как живой человек: без поздравлений и без подписи с именем. Одна наблюдаемая проблема.","Без вопроса «можно прислать?». Пишите так: могу на днях прислать демо-версию, если интересно.","В конце две ссылки: пример работы (скажите, что это тоже демо) и концепт-сайт https://spectreportfolio.github.io/#/ с десятью примерами под разные бизнесы, где можно вписать название заведения.","Демо делайте до ответа, 15-30 минут на мокап. Это ваш главный аргумент.","Цену в первом сообщении не называйте.","Повтор через 3 и через 7 дней, новым углом: показать готовый мокап или концепт под их нишу.","Язык переписки как у клиента. Для местных бизнесов это язык страны."]],
  ["Google Maps",["Запрос «ниша + район», фильтр по рейтингу от 4.3.","Берите карточки без сайта или с сайтом на конструкторе, которому больше 3-4 лет.","Мало отзывов и высокий рейтинг: бизнес молодой и растёт.","Контакты в карточке публичные: телефон, сайт, ссылки на соцсети."]],
@@ -713,11 +858,17 @@ function exportCsv(){
 }
 
 /* ---------- wiring ---------- */
-function renderAll(force){renderSeg();renderStats();renderChips();renderFilters();renderList();renderDetail(force)}
+function renderAll(force){
+  $("tab-team").hidden=!isOwnerView();
+  renderPlan();renderSeg();renderStats();renderChips();renderFilters();renderList();renderDetail(force);
+  if(S.tab==="team")renderTeam();
+}
 function setTab(t){
-  S.tab=t;$("view-base").hidden=t!=="base";$("view-how").hidden=t!=="how";
-  ["base","how"].forEach(k=>$("tab-"+k).setAttribute("aria-selected",String(k===t)));
+  if(t==="team"&&!isOwnerView())t="base";
+  S.tab=t;
+  ["base","how","team"].forEach(k=>{$("view-"+k).hidden=k!==t;$("tab-"+k).setAttribute("aria-selected",String(k===t))});
   if(t==="how"&&!$("view-how").innerHTML)renderHow();
+  if(t==="team")renderTeam();
 }
 const curLead=()=>S.leads.find(x=>x.id===S.sel);
 document.addEventListener("click",e=>{
@@ -736,6 +887,7 @@ document.addEventListener("click",e=>{
     if(t.dataset.sure!=="1"){t.dataset.sure="1";t.textContent="Точно удалить?";setTimeout(()=>{if(t.isConnected){t.dataset.sure="";t.textContent="Удалить"}},3000);return}
     const id=S.sel;deleteLead(id).then(()=>{S.sel=null;$("split").classList.remove("open");toast("Удалено")}).catch(writeFail);return
   }
+  if(t.id==="btn-next"){nextLead();return}
   if(t.id==="g-run"){const l=curLead();if(l&&sample)genPitch(l);return}
   if(t.id==="g-stop"){S.gen.ctl&&S.gen.ctl.abort();return}
   if(t.id==="btn-add"){if(canAdd())openAdd();return}
@@ -747,6 +899,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{
   const t=e.target;
   if(t.id==="d-next"){const l=curLead();if(l)setNext(l,t.value);return}
+  if(t.id==="plan-goal"){lsw("spectre-leads-goal",Number(t.value)||20);renderPlan();return}
   if(t.id==="f-niche"){S.fNiche=t.value;renderList()}
   if(t.id==="f-country"){S.fCountry=t.value;renderList()}
   if(t.id==="f-svc"){S.fSvc=t.value;renderList()}
@@ -769,6 +922,7 @@ document.addEventListener("keydown",e=>{
   if(k==="ArrowDown"||/^[jо]$/i.test(k)){e.preventDefault();move(1);return}
   if(k==="ArrowUp"||/^[kл]$/i.test(k)){e.preventDefault();move(-1);return}
   if(/^[cс]$/i.test(k)){const l=curLead();if(l&&currentMsg(l))copy(currentMsg(l));return}
+  if(/^[nт]$/i.test(k)){e.preventDefault();nextLead();return}
 });
 
 /* ==ADAPTER== standalone page: lead data is baked in; statuses go to the team Google Sheet when SYNC_URL is set, otherwise to this browser. */
@@ -782,7 +936,13 @@ let local=lsGet(LSKEY,{over:{},added:[]});if(!local.over)local.over={};if(!Array
 let team=Object.assign({key:"",name:""},lsGet(LSKEY+"-team",{}));
 let pending=lsGet(LSKEY+"-pending",[]);if(!Array.isArray(pending))pending=[];
 let remote=lsGet(LSKEY+"-remote",{rows:{},added:[]});
-(function(){const m=/[#&]k=([^&]+)/.exec(location.hash);if(m){team.key=decodeURIComponent(m[1]);lsSet(LSKEY+"-team",team);try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}})();
+let ownerView=!!lsGet(LSKEY+"-owner",false);
+(function(){
+  const h=location.hash,m=/[#&]k=([^&]+)/.exec(h),o=/[#&]owner=1(?:&|$)/.test(h);
+  if(m){team.key=decodeURIComponent(m[1]);lsSet(LSKEY+"-team",team)}
+  if(o){ownerView=true;lsSet(LSKEY+"-owner",true)}
+  if(m||o){try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}
+})();
 const SYNC=!!SYNC_URL;
 const shared=()=>SYNC&&!!team.key;
 function persist(){if(!lsSet(LSKEY,local))toast("Браузер не даёт сохранять данные, они пропадут после закрытия")}
@@ -828,6 +988,9 @@ const takePatch=l=>({owner:isMine(l)?"":team.name});
 const ownerHtml=l=>l.owner?(isMine(l)?"Ведёте вы":"Ведёт: "+esc(l.owner)):"Никто не ведёт";
 const ownerTag=l=>l.owner?'<span class="who">'+(isMine(l)?"ваш":esc(l.owner))+'</span>':'';
 const ownerText=l=>l.owner||"";
+const byMe=l=>hasIdentity()&&l.who===team.name;
+const mgrOf=l=>{const k=l.owner||l.who||"";return{key:k,owned:!!l.owner,html:esc(k)}};
+const isOwnerView=()=>ownerView;
 const changedHtml=l=>l.when?"Последнее изменение: "+(l.who?esc(l.who)+", ":"")+esc(dm(l.when)+" "+String(l.when).slice(11,16)):"";
 const canAdd=()=>true;
 function addLeadDoc(doc){
