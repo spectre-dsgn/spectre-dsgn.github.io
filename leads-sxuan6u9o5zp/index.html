@@ -448,6 +448,18 @@ html.bulk-on .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   html.bulk-on .toast{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
 }
 
+/* ---------- lead history ---------- */
+.hist{list-style:none;margin:0 0 0 5px;padding:0;border-left:2px solid var(--line2)}
+.hist li{position:relative;padding:2px 0 10px 16px;font-size:13px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.hist li:last-child{padding-bottom:2px}
+.hist li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.hist li.pend::before{border-color:var(--warn)}
+.h-when{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+.h-who{font-weight:600}
+.h-what{flex-basis:100%;color:var(--ink);overflow-wrap:anywhere}
+.h-pend{font-size:11px;color:var(--warn)}
+.hist-more{margin-top:6px}
+
 /* ---------- grid view with drawer (desktop only) ---------- */
 @media (min-width:901px){
   .split.grid{grid-template-columns:minmax(0,1fr)}
@@ -973,9 +985,49 @@ function renderDetail(force){
    (l.budget?sec("Бюджет",'<div>'+esc(l.budget)+'</div>'):'')+
    sec("Откуда данные",'<div class="evid"><span class="pill '+conf[1]+'">'+conf[0]+'</span>'+(l.checked?'<span class="hint">проверено '+esc(l.checked)+'</span>':'')+
      arr(l.evidence).map(e=>'<a href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">'+esc(e.label)+'</a>').join("")+'</div>')+
+   (typeof leadHistory==="function"?'<section class="sec"><h4>История</h4><div id="d-hist" data-id="'+esc(l.id)+'">'+histInner(l.id)+'</div></section>':'')+
    sec("Заметки команды",'<textarea class="notes" id="d-notes" data-id="'+esc(l.id)+'" placeholder="Что ответили, когда написать снова, договорённости"'+dis+'>'+esc(l.notes||"")+'</textarea><div class="hint" id="d-saved"></div>');
   $("d-gen").hidden=!(sample&&canWrite);
+  if(!force&&HIST[l.id]){HIST[l.id].at=0;if(HIST[l.id].loading)HIST[l.id].again=true}
+  loadHist(l);
   fillNames();
+}
+
+/* ---------- lead history ---------- */
+const HIST={},HIST_ALL=new Set();
+function patchText(p){
+  const out=[];
+  if("status" in p)out.push("Статус: "+(SLABEL[p.status]||p.status||"—"));
+  if("next" in p)out.push("Написать снова: "+(p.next?dm(p.next):"убрали"));
+  if("owner" in p)out.push(p.owner?"Ведёт: "+p.owner:"Сняли ответственного");
+  if("assignee" in p)out.push(p.assignee?"Взял себе":"Снял с себя");
+  return out.join("; ");
+}
+const histWhat=s=>String(s||"").replace(/(\d{4})-(\d{2})-(\d{2})/g,"$3.$2").replace(/; /g," · ");
+const histWhen=s=>{const m=/^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})/.exec(String(s||""));const p=x=>String(x).padStart(2,"0");return m?p(m[3])+"."+p(m[2])+" "+p(m[4])+":"+m[5]:esc(s)};
+function histInner(id){
+  const c=HIST[id];
+  if(!c||(!c.items&&c.loading))return'<span class="hint">Загружаю историю…</span>';
+  const items=c.items||[];
+  if(!items.length)return'<span class="hint">'+(c.err?"Не удалось загрузить историю. Откройте лида ещё раз.":"Изменений пока не было. Здесь появятся статусы, напоминания и кто взял лида.")+'</span>';
+  const all=HIST_ALL.has(id),shown=all?items:items.slice(0,6);
+  return'<ol class="hist">'+shown.map(x=>'<li'+(x.pend?' class="pend"':'')+'><span class="h-when">'+histWhen(x.when)+'</span>'+
+    '<span class="h-who">'+(x.who?esc(x.who):x.uid?'<span data-uid="'+esc(x.uid)+'">менеджер</span>':'')+'</span>'+
+    (x.pend?'<span class="h-pend">отправляется</span>':'')+'<span class="h-what">'+esc(histWhat(x.what))+'</span></li>').join("")+'</ol>'+
+    (items.length>6?'<button type="button" class="btn small hist-more" data-histall="'+esc(id)+'">'+(all?"Свернуть":"Показать все ("+items.length+")")+'</button>':'')+
+    (c.err?'<div class="hint">Показана сохранённая версия, свежую загрузить не удалось.</div>':'');
+}
+function paintHist(id){const el=$("d-hist");if(el&&el.dataset.id===id){el.innerHTML=histInner(id);fillNames()}}
+function loadHist(l){
+  if(typeof leadHistory!=="function")return;
+  const c=HIST[l.id];
+  if(c&&c.loading){if(!c.at)c.again=true;return}
+  if(c&&Date.now()-c.at<60000)return;
+  HIST[l.id]=Object.assign({},c||{},{loading:true});
+  if(!c)paintHist(l.id);
+  const redo=()=>{const n=HIST[l.id];if(n&&n.again){n.again=false;n.at=0;const cur=S.leads.find(x=>x.id===l.id);if(cur)loadHist(cur)}};
+  Promise.resolve(leadHistory(l)).then(items=>{const again=HIST[l.id]&&HIST[l.id].again;HIST[l.id]={at:Date.now(),items:items||[],loading:false,again};paintHist(l.id);redo()})
+    .catch(()=>{HIST[l.id]={at:Date.now(),items:(c&&c.items)||null,loading:false,err:true};paintHist(l.id)});
 }
 
 /* ---------- day plan and next lead ---------- */
@@ -1366,6 +1418,7 @@ const curLead=()=>S.leads.find(x=>x.id===S.sel);
 document.addEventListener("click",e=>{
   const t=e.target;
   const tab=t.closest("[data-tab]");if(tab){setTab(tab.dataset.tab);return}
+  const ha=t.closest("[data-histall]");if(ha){const id=ha.dataset.histall;if(HIST_ALL.has(id))HIST_ALL.delete(id);else HIST_ALL.add(id);paintHist(id);return}
   const qc=t.closest("a[data-qc]");if(qc){
     const l=S.leads.find(x=>x.id===qc.dataset.qc);if(!l)return;
     const txt=quickText(l),k=[...qc.classList].find(c=>QN[c]);
@@ -1510,6 +1563,14 @@ function save(id,patch){
   }
   local.over[id]=Object.assign(local.over[id]||{},patch,{when:nowText()});persist();refresh();return Promise.resolve();
 }
+async function leadHistory(l){
+  if(!shared())return null;
+  const pend=pending.filter(p=>p.op==="set"&&p.id===l.id).map(p=>({when:p.when,who:team.name,what:patchText(p.patch),pend:true})).filter(x=>x.what).reverse();
+  const r=await api({op:"hist",id:l.id,name:l.name||""});
+  if(!r||!r.ok)throw new Error((r&&r.error)||"hist");
+  const items=r.items||[],seen=new Set(items.map(x=>histWhen(x.when)+"|"+histWhat(x.what)));
+  return pend.filter(x=>!seen.has(histWhen(x.when)+"|"+histWhat(x.what))).concat(items);
+}
 function writeFail(){toast("Не удалось сохранить, попробуйте ещё раз")}
 const me={name:()=>team.name};
 const hasIdentity=()=>shared()&&!!team.name;
@@ -1548,6 +1609,7 @@ function badKey(){team.key="";lsSet(LSKEY+"-team",team);setSync("err","Неве�
 let flushing=false;
 async function flush(){
   if(flushing||!shared())return;flushing=true;
+  const done=new Set();
   try{
     while(pending.length){
       const p=pending[0];
@@ -1555,11 +1617,13 @@ async function flush(){
       if(!r||!r.ok){if(r&&r.error==="key"){badKey();return}throw new Error((r&&r.error)||"fail")}
       if(p.op==="set")remote.rows[p.id]=r.row||Object.assign(remote.rows[p.id]||{},p.patch,{who:team.name,when:p.when});
       if(p.op==="add")remote.added=arr(remote.added).concat([p.lead]);
-      pending.shift();lsSet(LSKEY+"-pending",pending);lsSet(LSKEY+"-remote",remote);
+      pending.shift();lsSet(LSKEY+"-pending",pending);lsSet(LSKEY+"-remote",remote);if(p.op==="set")done.add(p.id);
     }
     setSync("on","Общая база · "+nowText().slice(11));
   }catch(e){setSync("err","Нет связи, изменения отправятся позже")}
-  finally{flushing=false}
+  finally{flushing=false;
+    done.forEach(id=>{if(HIST[id])HIST[id].at=0});
+    const cur=S.sel&&done.has(S.sel)&&S.leads.find(l=>l.id===S.sel);if(cur)loadHist(cur);}
 }
 function migrate(){
   if(local.migrated)return;
