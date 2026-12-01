@@ -324,6 +324,31 @@ table.tt{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric
 .how h3{margin:0 0 7px;font-size:15px}
 .how-lead{max-width:70ch;color:var(--muted);margin:0 0 14px}
 
+/* ---------- own templates ---------- */
+.tpl{display:flex;flex-direction:column;gap:14px}
+.tpl-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.tpl-bar .how-lead{margin:0}
+.tpl-h{margin:8px 0 0;font-family:var(--font-mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.tpl-note{margin:-6px 0 0;max-width:75ch}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px;align-items:start}
+.tpl-card{display:flex;flex-direction:column;gap:9px}
+.tpl-card .fu-top{margin:0}
+.tpl-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tpl-text{white-space:pre-wrap;overflow-wrap:break-word;font-size:13px;line-height:1.55;color:var(--muted);max-height:9.4em;overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.tpl-acts{display:flex;flex-wrap:wrap;gap:6px}
+.tpl-ed{grid-column:1/-1;border-color:var(--accent)!important;display:flex;flex-direction:column;gap:12px}
+.tpl-ed h3{margin:0}
+.tpl-ed .field textarea{min-height:170px;font-size:14px;line-height:1.55;resize:vertical}
+.ph{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.ph button{font-family:var(--font-mono);font-size:12px;padding:3px 9px;border-radius:8px;border:1px dashed var(--line2);background:var(--surface2);color:var(--accent);cursor:pointer}
+.ph button:hover{border-color:var(--accent)}
+.chk{flex-direction:row!important;gap:9px!important;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.chk input{margin-top:3px;accent-color:var(--accent)}
+.tpl-prev .msg{margin-top:6px}
+.linkbtn{border:0;background:none;padding:0;color:var(--accent);cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:2px}
+.tpl-tip{margin-top:2px}
+
 /* ---------- modal and toast ---------- */
 .overlay{position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px 16px;overflow:auto;z-index:20}
 .overlay[hidden]{display:none}
@@ -525,6 +550,7 @@ html.bulk-on .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       <span class="mark" aria-hidden="true">S</span>
       <button class="tab" role="tab" id="tab-base" data-tab="base" aria-selected="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="2.6"/><path d="M4 6v12c0 1.4 3.6 2.6 8 2.6s8-1.2 8-2.6V6"/><path d="M4 12c0 1.4 3.6 2.6 8 2.6s8-1.2 8-2.6"/></svg><span>База</span></button>
       <button class="tab" role="tab" id="tab-how" data-tab="how" aria-selected="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg><span>Как работать</span></button>
+      <button class="tab" role="tab" id="tab-tpl" data-tab="tpl" aria-selected="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5l4.5 4.5v10.5H5z"/><path d="M14.5 4.5V9H19"/><path d="M8.5 13h7M8.5 16.5h4.5"/></svg><span>Шаблоны</span></button>
       <button class="tab" role="tab" id="tab-team" data-tab="team" aria-selected="false" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="8" r="3"/><path d="M3.5 19v-1c0-2 1.6-3.5 3.5-3.5h5c1.9 0 3.5 1.5 3.5 3.5v1"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M20.5 19v-1c0-1.6-1-2.9-2.5-3.3"/></svg><span>Команда</span></button>
     </nav>
     <div class="actions">
@@ -558,6 +584,7 @@ html.bulk-on .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   </main>
 
   <main id="view-how" hidden></main>
+  <main id="view-tpl" hidden></main>
   <main id="view-team" hidden></main>
 </div>
 
@@ -853,6 +880,7 @@ const QI={
 };
 const QN={tg:"Telegram",wa:"WhatsApp",ig:"Instagram"};
 function quickText(l){
+  const m=mainTpl(l);if(m)return fillTpl(m.text,l);
   const st=l.status||"new";
   if(st==="new")return l.pitch||"";
   const f=followUps(l);return f.length?f[0][1]:"";
@@ -979,6 +1007,7 @@ function renderDetail(force){
      '<div class="gen" id="d-gen" hidden><label class="hint" for="g-lang">Язык</label><input id="g-lang" value="'+esc(l.pitch_lang==="RU"?"русский":"English")+'"><button type="button" class="btn small" id="g-run">Новый вариант (ИИ)</button><button type="button" class="btn small" id="g-stop" hidden>Стоп</button></div>'+
      '<div class="gen-out" id="g-out"></div></section>'+
    followHtml(l)+
+   tplCardHtml(l)+
    conceptHtml(l)+
    '<div class="sec two"><div><h4>Что им нужно</h4>'+(needs.length?'<ul class="pts">'+needs.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ul>':'<span class="hint">Пока не заполнено</span>')+'</div>'+
    '<div><h4>Что предложить</h4>'+(offer.length?'<ul class="pts">'+offer.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ul>':'<span class="hint">Пока не заполнено</span>')+'</div></div>'+
@@ -1086,14 +1115,11 @@ const FU={
 };
 function followUps(l){
   const st=l.status||"new";if(st==="new"||st==="won")return[];
-  const raw=String(l.pitch_lang||"RU").toUpperCase(),g=FU[raw]?raw:"EN",T=FU[g];
-  const c=pickConcept(l),w=pickWork(l);
-  const cl=(c||w)?conceptLine(Object.assign({},l,{pitch_lang:g}),c,w)+" ":"";
-  const f=s=>s.replace(/\{name\}/g,shortName(l)||l.name).replace("{concept}",cl);
-  if(st==="contacted")return[["Через 3 дня, если молчат",f(T.t2)],["Через 7 дней, последнее напоминание",f(T.t3)]];
-  if(st==="replied")return[["Когда ответили: собрать вводные для демо",f(T.replied)]];
-  if(st==="demo")return[["Через 2–3 дня после демо",f(T.demo)]];
-  return[["Через месяц, если сказали «не сейчас»",f(T.lost)]];
+  const g=langGroup(l),f=k=>fillTpl(stdText(g,k),l);
+  if(st==="contacted")return[["Через 3 дня, если молчат",f("t2")],["Через 7 дней, последнее напоминание",f("t3")]];
+  if(st==="replied")return[["Когда ответили: собрать вводные для демо",f("replied")]];
+  if(st==="demo")return[["Через 2–3 дня после демо",f("demo")]];
+  return[["Через месяц, если сказали «не сейчас»",f("lost")]];
 }
 function followHtml(l){
   const v=followUps(l);if(!v.length)return"";
@@ -1101,6 +1127,135 @@ function followHtml(l){
   return sec("Повторное сообщение",'<div class="fu">'+v.map(([t,x])=>'<div class="fu-item"><div class="fu-top"><b>'+esc(t)+'</b><button type="button" class="btn small" data-copy="'+esc(x)+'">Скопировать</button></div><div class="msg small" data-selall="1">'+esc(x)+'</div></div>').join("")+'</div>'+
     (other?'<div class="hint" style="margin-top:6px">Шаблон на английском. Если клиент пишет на другом языке, переведите перед отправкой.</div>':''));
 }
+
+/* ---------- own templates ---------- */
+const TPL_ST=[["","Любой этап"],["new","Новый: первое сообщение"],["contacted","Написали"],["replied","Ответили"],["demo","Демо отправлено"],["lost","Отказ"]];
+const TPL_LANGS=[["","Любой язык"],["RU","Русский (RU)"],["UK","Украинский (UK)"],["EN","Английский (EN)"]];
+const STD=[["t2","contacted","Через 3 дня, если молчат"],["t3","contacted","Через 7 дней, последнее напоминание"],["replied","replied","Когда ответили: собрать вводные для демо"],["demo","demo","Через 2–3 дня после демо"],["lost","lost","Через месяц, если сказали «не сейчас»"]];
+const PH=[["{name}","Название лида"],["{city}","Город, как записан в базе"],["{niche}","Ниша"],["{concept}","Ссылка на концепт или примеры"],["{me}","Ваше имя"]];
+let TPLS=[];
+const T={edit:null,lang:"RU",arm:null};
+const langGroup=l=>{const r=String(l&&l.pitch_lang||"RU").toUpperCase();return FU[r]?r:"EN"};
+const isStd=t=>/^std-/.test(t.id||"");
+function stdOver(g,k){return TPLS.find(t=>t.id==="std-"+g+"-"+k&&t.text)||null}
+function stdText(g,k){const o=stdOver(g,k);return o?o.text:FU[g][k]}
+function fillTpl(s,l){
+  const g=langGroup(l),c=pickConcept(l),w=pickWork(l);
+  const cl=(c||w)?conceptLine(Object.assign({},l,{pitch_lang:g}),c,w):"";
+  return String(s||"").replace(/\{name\}/g,shortName(l)||l.name||"").replace(/\{city\}/g,l.city||"")
+    .replace(/\{niche\}/g,String(l.niche||"").toLowerCase()).replace(/\{me\}/g,(typeof myName==="function"&&myName())||"")
+    .replace(/\{concept\} ?/g,cl?cl+" ":"").replace(/[ \t]{2,}/g," ").trim();
+}
+const tplRank=t=>(t.main&&t.stage?0:2)+(t.scope==="mine"?0:1);
+function ownTpls(l){
+  const st=l.status||"new",lg=String(l.pitch_lang||"RU").toUpperCase();
+  return TPLS.filter(t=>!isStd(t)&&t.text&&(!t.stage||t.stage===st)&&(!t.lang||t.lang===lg))
+    .sort((a,b)=>tplRank(a)-tplRank(b)||String(a.title||"").localeCompare(String(b.title||""),"ru"));
+}
+const mainTpl=l=>ownTpls(l).find(t=>t.main&&t.stage)||null;
+function tplCardHtml(l){
+  const v=ownTpls(l);
+  if(!v.length)return TPLS.some(t=>!isStd(t))?"":'<div class="hint tpl-tip">Свои тексты можно сохранить во вкладке <button type="button" class="linkbtn" data-tab="tpl">Шаблоны</button>, они появятся здесь.</div>';
+  return sec("Мои шаблоны",'<div class="fu">'+v.map(t=>{const x=fillTpl(t.text,l);
+    return'<div class="fu-item"><div class="fu-top"><b>'+esc(t.title||"Без названия")+'</b><span class="tpl-tags">'+(t.scope==="team"?'<span class="pill info">общий</span>':'')+(t.main&&t.stage?'<span class="pill ok">в быстрых кнопках</span>':'')+'</span>'+
+      '<button type="button" class="btn small" data-copy="'+esc(x)+'">Скопировать</button></div><div class="msg small" data-selall="1">'+esc(x)+'</div></div>'}).join("")+'</div>');
+}
+const tplCanEdit=t=>(isStd(t)||t.scope==="team")?tplCanTeam():tplReady();
+const stLabel=v=>(TPL_ST.find(x=>x[0]===(v||""))||TPL_ST[0])[1];
+const optHtml=(list,v)=>list.map(([k,n])=>'<option value="'+k+'"'+(k===(v||"")?' selected':'')+'>'+esc(n)+'</option>').join("");
+const mainHint=st=>!st?"Сначала выберите этап выше.":st==="new"?"В чатах будет копироваться этот текст вместо персонального. В карточке персональный текст останется.":"В чатах будет копироваться этот текст вместо стандартного повторного сообщения.";
+function tplBox(t){
+  if(T.edit===t.id)return tplForm(t);
+  return'<div class="tbox tpl-card"><div class="fu-top"><b>'+esc(t.title||"Без названия")+'</b>'+(t.pend?'<span class="pill">отправляется</span>':'')+'</div>'+
+    '<div class="tpl-tags"><span class="pill">'+esc(stLabel(t.stage))+'</span><span class="pill">'+esc(t.lang||"любой язык")+'</span>'+(t.scope==="team"?'<span class="pill info">вся команда</span>':'')+(t.main&&t.stage?'<span class="pill ok">в быстрых кнопках</span>':'')+'</div>'+
+    '<div class="tpl-text">'+esc(t.text)+'</div>'+
+    (tplCanEdit(t)?'<div class="tpl-acts"><button type="button" class="btn small" data-tedit="'+esc(t.id)+'">Изменить</button><button type="button" class="btn small" data-tdel="'+esc(t.id)+'">'+(T.arm===t.id?'Точно удалить?':'Удалить')+'</button></div>':'')+'</div>';
+}
+function tplForm(t){
+  const std=isStd(t),isNew=T.edit==="new";
+  return'<form class="tbox tpl-ed" id="tpl-form" novalidate><h3>'+(std?esc(t.title):isNew?'Новый шаблон':'Изменить шаблон')+'</h3><div class="fgrid">'+
+    (std?'':'<div class="field full"><label for="te-title">Название</label><input id="te-title" maxlength="120" placeholder="Например: короткое первое сообщение" value="'+esc(t.title||"")+'" autocomplete="off"></div>'+
+      '<div class="field"><label for="te-stage">Когда показывать</label><select id="te-stage">'+optHtml(TPL_ST,t.stage)+'</select></div>'+
+      '<div class="field"><label for="te-lang">Язык лида</label><select id="te-lang">'+optHtml(TPL_LANGS,t.lang)+'</select></div>'+
+      (tplCanTeam()?'<div class="field full"><label for="te-scope">Кому видно</label><select id="te-scope">'+optHtml([["mine","Только мне"],["team","Всей команде"]],t.scope==="team"?"team":"mine")+'</select></div>':''))+
+    '<div class="field full"><label for="te-text">Текст</label><textarea id="te-text" maxlength="4000" placeholder="Добрый день! ...">'+esc(t.text||"")+'</textarea>'+
+      '<div class="ph"><span class="hint">Вставить:</span>'+PH.map(([k,n])=>'<button type="button" data-ph="'+k+'" title="'+esc(n)+'">'+k+'</button>').join("")+'</div></div>'+
+    (std?'':'<label class="field full chk"><input type="checkbox" id="te-main"'+(t.main&&t.stage?' checked':'')+(t.stage?'':' disabled')+'><span>Копировать этот текст быстрыми кнопками чатов и в режиме обработки<br><span class="hint" id="te-main-h">'+esc(mainHint(t.stage))+'</span></span></label>')+
+    '</div><div class="tpl-prev"><div class="hint" id="te-prev-h"></div><div class="msg small" id="te-prev"></div></div>'+
+    '<div class="tpl-acts"><button type="submit" class="btn primary small">Сохранить</button><button type="button" class="btn small" data-tcancel="1">Отмена</button></div></form>';
+}
+function tplPreviewLead(lang){
+  const c=curLead(),ok=l=>!lang||String(l.pitch_lang||"RU").toUpperCase()===lang;
+  return (c&&ok(c)&&c)||S.leads.find(ok)||c||S.leads[0]||{name:"Пример",city:"Киев",niche:"Кофейня",pitch_lang:lang||"RU"};
+}
+function tplPrev(){
+  const f=$("tpl-form");if(!f)return;
+  const lang=$("te-lang")?$("te-lang").value:String(T.edit||"").split("-")[1]||"";
+  const l=tplPreviewLead(lang);
+  $("te-prev-h").textContent="Так текст получит «"+(l.name||"")+"»:";
+  $("te-prev").textContent=fillTpl($("te-text").value,l)||"—";
+  const st=$("te-stage");
+  if(st){const m=$("te-main");m.disabled=!st.value;if(!st.value)m.checked=false;$("te-main-h").textContent=mainHint(st.value)}
+}
+function renderTpl(){
+  const el=$("view-tpl");if(!el)return;
+  const own=TPLS.filter(t=>!isStd(t));
+  const mine=own.filter(t=>t.scope!=="team"),team=own.filter(t=>t.scope==="team");
+  const grid=list=>'<div class="tpl-grid">'+list.slice().sort((a,b)=>String(a.title||"").localeCompare(String(b.title||""),"ru")).map(tplBox).join("")+'</div>';
+  const g=T.lang,canStd=tplCanTeam();
+  el.innerHTML='<div class="tpl">'+
+    '<div class="tpl-bar"><p class="how-lead">Свои тексты для первого и повторных сообщений. Шаблон появится в карточке лида с подходящим этапом и языком. При копировании {name}, {city}, {niche}, {concept} и {me} заменятся на название, город, нишу, ссылку на концепт и ваше имя.</p>'+
+      '<button type="button" class="btn primary" data-tnew="1"'+(tplReady()?'':' disabled title="Сохранять шаблоны сейчас нельзя"')+'>+ Новый шаблон</button></div>'+
+    (T.edit==="new"?'<div class="tpl-grid">'+tplForm({id:"",scope:"mine",stage:"",lang:"",text:""})+'</div>':'')+
+    '<h3 class="tpl-h">Мои шаблоны</h3>'+(mine.length?grid(mine):'<div class="empty"><b>Своих шаблонов пока нет</b>Нажмите «+ Новый шаблон» и сохраните текст, который пишете чаще всего.</div>')+
+    (team.length?'<h3 class="tpl-h">Общие шаблоны команды</h3>'+grid(team):'')+
+    '<div class="tpl-bar"><h3 class="tpl-h">Стандартные повторные сообщения</h3><div class="seg" role="group" aria-label="Язык шаблонов">'+["RU","UK","EN"].map(x=>'<button type="button" data-tlang="'+x+'" aria-pressed="'+(x===g)+'">'+x+'</button>').join("")+'</div></div>'+
+    '<p class="hint tpl-note">'+(canStd?'Эти тексты все менеджеры видят в разделе «Повторное сообщение». Правка сразу дойдёт до всей команды.':'Эти тексты все менеджеры видят в разделе «Повторное сообщение». Менять их может руководитель, а свой вариант можно сохранить как новый шаблон.')+'</p>'+
+    '<div class="tpl-grid">'+STD.map(([k,st,label])=>{
+      const id="std-"+g+"-"+k,o=stdOver(g,k);
+      if(T.edit===id)return tplForm(o?Object.assign({},o,{title:label+" · "+g}):{id,title:label+" · "+g,stage:st,lang:g,text:FU[g][k],scope:"team"});
+      return'<div class="tbox tpl-card"><div class="fu-top"><b>'+esc(label)+'</b>'+(o?'<span class="pill warn">изменён'+(o.whenText?' '+esc(o.whenText):'')+'</span>':'<span class="pill">стандартный</span>')+'</div>'+
+        '<div class="tpl-text">'+esc(stdText(g,k))+'</div>'+
+        (canStd?'<div class="tpl-acts"><button type="button" class="btn small" data-tedit="'+id+'">Изменить</button>'+(o?'<button type="button" class="btn small" data-treset="'+id+'">Вернуть стандартный</button>':'')+'</div>':'')+'</div>';
+    }).join("")+'</div></div>';
+  tplPrev();
+}
+function tplChanged(){if(S.loaded)renderAll(false);else if(S.tab==="tpl"&&!T.edit)renderTpl()}
+function tplClick(t){
+  if(t.closest("[data-tnew]")){if(!tplReady())return true;T.edit="new";T.arm=null;renderTpl();const i=$("te-title");if(i)i.focus();return true}
+  const ed=t.closest("[data-tedit]");if(ed){T.edit=ed.dataset.tedit;T.arm=null;renderTpl();const x=$("te-text");if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length)}return true}
+  if(t.closest("[data-tcancel]")){T.edit=null;renderTpl();return true}
+  const lg=t.closest("[data-tlang]");if(lg){T.lang=lg.dataset.tlang;if(isStd({id:T.edit||""}))T.edit=null;renderTpl();return true}
+  const ph=t.closest("[data-ph]");if(ph){const x=$("te-text");if(x){x.focus();x.setRangeText(ph.dataset.ph,x.selectionStart,x.selectionEnd,"end");tplPrev()}return true}
+  const dl=t.closest("[data-tdel]");if(dl){
+    const id=dl.dataset.tdel;if(T.arm!==id){T.arm=id;renderTpl();return true}
+    T.arm=null;const tp=TPLS.find(x=>x.id===id);
+    if(tp)Promise.resolve().then(()=>tplDelete(tp)).then(()=>toast("Шаблон удалён"),()=>toast("Не удалось удалить шаблон"));
+    return true;
+  }
+  const rs=t.closest("[data-treset]");if(rs){const tp=TPLS.find(x=>x.id===rs.dataset.treset);if(tp)Promise.resolve().then(()=>tplDelete(tp)).then(()=>toast("Вернули стандартный текст"),()=>toast("Не удалось сохранить"));return true}
+  if(T.arm&&!t.closest("#view-tpl .tpl-acts")){T.arm=null;if(S.tab==="tpl")renderTpl()}
+  return false;
+}
+document.addEventListener("submit",e=>{
+  if(e.target.id!=="tpl-form")return;
+  e.preventDefault();
+  const id0=T.edit||"",text=$("te-text").value.replace(/\s+$/,"");
+  if(!text.trim()){toast("Впишите текст шаблона");$("te-text").focus();return}
+  let t;
+  if(isStd({id:id0})){
+    const [,g,k]=id0.split("-"),s=STD.find(x=>x[0]===k),o=stdOver(g,k);
+    if(text.trim()===FU[g][k].trim()){T.edit=null;renderTpl();if(o)Promise.resolve().then(()=>tplDelete(o)).then(()=>toast("Вернули стандартный текст"),()=>toast("Не удалось сохранить"));return}
+    t={id:id0,scope:"team",title:s[2]+" · "+g,stage:s[1],lang:g,text,main:false};
+  }else{
+    const old=TPLS.find(x=>x.id===id0),stage=$("te-stage").value,lang=$("te-lang").value;
+    const title=$("te-title").value.trim()||text.trim().split(/\s+/).slice(0,5).join(" ").slice(0,60);
+    t={id:old?old.id:"t-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),scope:$("te-scope")?$("te-scope").value:(old&&old.scope==="team"?"team":"mine"),title,stage,lang,text,main:!!(stage&&$("te-main").checked)};
+  }
+  const btn=e.target.querySelector('[type="submit"]');btn.disabled=true;
+  Promise.resolve().then(()=>tplSave(t)).then(()=>{T.edit=null;T.arm=null;renderTpl();toast("Шаблон сохранён")},err=>{btn.disabled=false;if(!(err&&err.message==="name"))toast("Не удалось сохранить шаблон")});
+});
+document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#tpl-form"))tplPrev()});
 
 /* ---------- team view (owner) ---------- */
 const SENT=["contacted","replied","demo","won","lost"],ANSW=["replied","demo","won"];
@@ -1406,18 +1561,21 @@ function renderAll(force){
   renderPlan();renderSeg();renderStats();renderChips();renderFilters();renderList();renderDetail(force);
   if(F.open){const fp=$("f-prog");if(fp)fp.innerHTML=focusProg();if(!F.id||!S.leads.some(l=>l.id===F.id))renderFocus()}
   if(S.tab==="team")renderTeam();
+  if(S.tab==="tpl"&&!T.edit)renderTpl();
 }
 function setTab(t){
   if(t==="team"&&!isOwnerView())t="base";
   S.tab=t;
-  ["base","how","team"].forEach(k=>{$("view-"+k).hidden=k!==t;$("tab-"+k).setAttribute("aria-selected",String(k===t))});
+  ["base","how","tpl","team"].forEach(k=>{$("view-"+k).hidden=k!==t;$("tab-"+k).setAttribute("aria-selected",String(k===t))});
   if(t==="how"&&!$("view-how").innerHTML)renderHow();
   if(t==="team")renderTeam();
+  if(t==="tpl"){T.arm=null;renderTpl()}
 }
 const curLead=()=>S.leads.find(x=>x.id===S.sel);
 document.addEventListener("click",e=>{
   const t=e.target;
   const tab=t.closest("[data-tab]");if(tab){setTab(tab.dataset.tab);return}
+  if(tplClick(t))return;
   const ha=t.closest("[data-histall]");if(ha){const id=ha.dataset.histall;if(HIST_ALL.has(id))HIST_ALL.delete(id);else HIST_ALL.add(id);paintHist(id);return}
   const qc=t.closest("a[data-qc]");if(qc){
     const l=S.leads.find(x=>x.id===qc.dataset.qc);if(!l)return;
@@ -1522,6 +1680,7 @@ let team=Object.assign({key:"",name:""},lsGet(LSKEY+"-team",{}));
 let pending=lsGet(LSKEY+"-pending",[]);if(!Array.isArray(pending))pending=[];
 let remote=lsGet(LSKEY+"-remote",{rows:{},added:[]});
 let ownerView=!!lsGet(LSKEY+"-owner",false);
+let tplLocal=lsGet(LSKEY+"-tpl",[]);if(!Array.isArray(tplLocal))tplLocal=[];
 (function(){
   const h=location.hash,m=/[#&]k=([^&]+)/.exec(h),o=/[#&]owner=1(?:&|$)/.test(h);
   if(m){team.key=decodeURIComponent(m[1]);lsSet(LSKEY+"-team",team)}
@@ -1571,6 +1730,40 @@ async function leadHistory(l){
   const items=r.items||[],seen=new Set(items.map(x=>histWhen(x.when)+"|"+histWhat(x.what)));
   return pend.filter(x=>!seen.has(histWhen(x.when)+"|"+histWhat(x.what))).concat(items);
 }
+/* ---- own templates: team sheet «Шаблоны» when shared, else this browser ---- */
+const myName=()=>team.name||"";
+const tplReady=()=>true;
+const tplCanTeam=()=>shared()&&!!team.name&&ownerView;
+function tplFromRow(t){return Object.assign({},t,{scope:t.owner==="Команда"?"team":(t.owner===team.name?"mine":"other"),whenText:t.when?histWhen(t.when):""})}
+function buildTpls(){
+  if(!shared())return tplLocal.map(t=>Object.assign({},t,{scope:"mine",whenText:t.when?histWhen(t.when):""}));
+  const m=new Map();
+  arr(remote.tpls).forEach(t=>m.set(t.id,tplFromRow(t)));
+  pending.forEach(p=>{if(p.op!=="tplset")return;if(p.del)m.delete(p.tpl.id);else m.set(p.tpl.id,Object.assign({},p.tpl,{who:team.name,when:p.when,whenText:histWhen(p.when),pend:true}))});
+  return [...m.values()].filter(t=>t.scope==="team"||t.scope==="mine");
+}
+function setTpls(){TPLS=buildTpls();tplChanged()}
+function tplQueue(p){
+  if(!team.name){renderBanner();toast("Сначала укажите своё имя сверху");const n=$("b-name");if(n)n.focus();return Promise.reject(new Error("name"))}
+  pending.push(Object.assign({op:"tplset",when:nowText()},p));lsSet(LSKEY+"-pending",pending);setTpls();flush();return Promise.resolve();
+}
+function tplSave(t){
+  const v={id:t.id,scope:t.scope==="team"?"team":"mine",title:t.title||"",stage:t.stage||"",lang:t.lang||"",text:t.text||"",main:!!t.main};
+  if(shared())return tplQueue({tpl:v});
+  const i=tplLocal.findIndex(x=>x.id===v.id);v.when=nowText();if(i<0)tplLocal.push(v);else tplLocal[i]=v;
+  if(!lsSet(LSKEY+"-tpl",tplLocal))toast("Браузер не даёт сохранять данные, шаблон пропадёт после закрытия");
+  setTpls();return Promise.resolve();
+}
+function tplDelete(t){
+  if(shared())return tplQueue({tpl:{id:t.id},del:true});
+  tplLocal=tplLocal.filter(x=>x.id!==t.id);lsSet(LSKEY+"-tpl",tplLocal);setTpls();return Promise.resolve();
+}
+function migrateTpls(){
+  if(!tplLocal.length||!team.name)return;
+  tplLocal.forEach(t=>pending.push({op:"tplset",tpl:Object.assign({},t,{scope:"mine"}),when:nowText()}));
+  const n=tplLocal.length;tplLocal=[];lsSet(LSKEY+"-tpl",tplLocal);lsSet(LSKEY+"-pending",pending);
+  toast("Ваши шаблоны перенесены в общую базу: "+n);
+}
 function writeFail(){toast("Не удалось сохранить, попробуйте ещё раз")}
 const me={name:()=>team.name};
 const hasIdentity=()=>shared()&&!!team.name;
@@ -1609,19 +1802,22 @@ function badKey(){team.key="";lsSet(LSKEY+"-team",team);setSync("err","Неве�
 let flushing=false;
 async function flush(){
   if(flushing||!shared())return;flushing=true;
-  const done=new Set();
+  const done=new Set();let tplDone=false;
   try{
     while(pending.length){
       const p=pending[0];
       const r=await api(p);
+      if(r&&r.error==="op"&&p.op==="tplset"){pending.shift();lsSet(LSKEY+"-pending",pending);tplDone=true;toast("Шаблон не сохранился в общей базе: скрипт таблицы устарел");continue}
       if(!r||!r.ok){if(r&&r.error==="key"){badKey();return}throw new Error((r&&r.error)||"fail")}
       if(p.op==="set")remote.rows[p.id]=r.row||Object.assign(remote.rows[p.id]||{},p.patch,{who:team.name,when:p.when});
       if(p.op==="add")remote.added=arr(remote.added).concat([p.lead]);
+      if(p.op==="tplset"){remote.tpls=arr(remote.tpls).filter(x=>x.id!==p.tpl.id).concat(r.tpl?[r.tpl]:[]);tplDone=true}
       pending.shift();lsSet(LSKEY+"-pending",pending);lsSet(LSKEY+"-remote",remote);if(p.op==="set")done.add(p.id);
     }
     setSync("on","Общая база · "+nowText().slice(11));
   }catch(e){setSync("err","Нет связи, изменения отправятся позже")}
   finally{flushing=false;
+    if(tplDone)setTpls();
     done.forEach(id=>{if(HIST[id])HIST[id].at=0});
     const cur=S.sel&&done.has(S.sel)&&S.leads.find(l=>l.id===S.sel);if(cur)loadHist(cur);}
 }
@@ -1646,10 +1842,10 @@ async function pull(){
   try{
     const r=await api({op:"get"});
     if(!r||!r.ok){if(r&&r.error==="key")badKey();else setSync("err","Ошибка общей базы");return}
-    remote={rows:r.rows||{},added:arr(r.added)};lsSet(LSKEY+"-remote",remote);
-    if(team.name)migrate();
+    remote={rows:r.rows||{},added:arr(r.added),tpls:arr(r.tpls)};lsSet(LSKEY+"-remote",remote);
+    if(team.name){migrate();migrateTpls()}
     const sig=JSON.stringify(remote)+"|"+pending.length;
-    if(sig!==lastSig){lastSig=sig;S.leads=buildLeads();if(S.sel&&!S.leads.some(l=>l.id===S.sel))S.sel=null;renderAll(false)}
+    if(sig!==lastSig){lastSig=sig;S.leads=buildLeads();TPLS=buildTpls();if(S.sel&&!S.leads.some(l=>l.id===S.sel))S.sel=null;renderAll(false)}
     setSync("on","Общая база · "+nowText().slice(11));
     flush();
   }catch(e){setSync("err","Нет связи с общей базой")}
@@ -1684,12 +1880,12 @@ document.addEventListener("click",e=>{
   const k=$("b-key"),n=$("b-name");
   if(k){if(!k.value.trim()){toast("Введите код команды");k.focus();return}team.key=k.value.trim()}
   if(n){if(!n.value.trim()){toast("Введите имя");n.focus();return}team.name=n.value.trim().slice(0,40)}
-  lsSet(LSKEY+"-team",team);renderBanner();refresh();startSync();
+  lsSet(LSKEY+"-team",team);renderBanner();TPLS=buildTpls();refresh();startSync();
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&(e.target.id==="b-key"||e.target.id==="b-name")){e.preventDefault();$("b-save").click()}});
 function boot(){
   renderBanner();
-  S.leads=buildLeads();S.loaded=true;
+  S.leads=buildLeads();TPLS=buildTpls();S.loaded=true;
   if(matchMedia("(min-width:901px)").matches)S.sel=visible()[0]?.id||null;
   renderAll(true);
   if(shared())startSync();
