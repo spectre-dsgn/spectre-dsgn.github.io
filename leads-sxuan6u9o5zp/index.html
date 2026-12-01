@@ -38,6 +38,10 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+:root{--sel-bg:#bcd4ff;--sel-ink:#0b0e1a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sel-bg:#3e4f9e;--sel-ink:#ffffff}}
+:root[data-theme="dark"]{--sel-bg:#3e4f9e;--sel-ink:#ffffff}
+::selection{background:var(--sel-bg);color:var(--sel-ink)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:14px;line-height:1.5}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1360px;margin:0 auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -201,7 +205,10 @@ table.tt{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric
 .icon-btn:hover{color:var(--accent);background:var(--accent-soft)}
 ul.pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.msg{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;cursor:text}
+.msg-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-top:8px}
+.msg-foot .hint{font-size:12px}
+.msg.small{-webkit-user-select:text;user-select:text}
 .msg.main{border-color:var(--accent);background:var(--surface);font-size:14.5px;line-height:1.6}
 .msg.small{font-size:13px;padding:9px 12px;margin-top:10px}
 .msg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
@@ -345,14 +352,33 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const arr=v=>Array.isArray(v)?v:[];
 const lines=t=>String(t||"").split("\n").map(s=>s.trim()).filter(Boolean);
 function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true},2600)}
-async function copy(text){
-  try{await navigator.clipboard.writeText(text);toast("Скопировано");}
-  catch(e){
-    const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.append(ta);ta.select();
-    let ok=false;try{ok=document.execCommand("copy")}catch(_){}
-    ta.remove();toast(ok?"Скопировано":"Выделите текст и скопируйте вручную");
-  }
+function copyFallback(text){
+  const sel=document.getSelection(),saved=sel&&sel.rangeCount?sel.getRangeAt(0):null;
+  const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");
+  ta.style.cssText="position:fixed;top:0;left:0;width:2px;height:2px;padding:0;border:0;opacity:0;font-size:16px;";
+  document.body.append(ta);ta.focus({preventScroll:true});ta.select();try{ta.setSelectionRange(0,text.length)}catch(_){}
+  let ok=false;try{ok=document.execCommand("copy")}catch(_){}
+  ta.remove();
+  if(saved&&sel){try{sel.removeAllRanges();sel.addRange(saved)}catch(_){}}
+  return ok;
 }
+async function copy(text){
+  text=String(text||"");if(!text)return;
+  let ok=false;
+  if(navigator.clipboard&&window.isSecureContext){
+    try{await Promise.race([navigator.clipboard.writeText(text),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),1500))]);ok=true}catch(_){}
+  }
+  if(!ok)ok=copyFallback(text);
+  if(ok){toast("Скопировано");return}
+  const box=[...document.querySelectorAll("[data-selall]")].find(x=>x.textContent===text);
+  if(box){selectAllIn(box);toast("Текст выделен, нажмите «Копировать» в меню")}
+  else toast("Не получилось скопировать, выделите текст вручную");
+}
+function selectAllIn(el){
+  const s=document.getSelection();if(!s)return;
+  const r=document.createRange();r.selectNodeContents(el);s.removeAllRanges();s.addRange(r);
+}
+const selectingIn=el=>{const s=document.getSelection();return !!(s&&!s.isCollapsed&&s.anchorNode&&el.contains(s.anchorNode))};
 const handle=v=>String(v||"").trim().replace(/^https?:\/\/(www\.)?(instagram\.com|t\.me|tiktok\.com)\//i,"").replace(/^@/,"").replace(/\/.*$/,"");
 const digits=v=>String(v||"").replace(/[^\d]/g,"");
 const url=v=>{v=String(v||"").trim();if(!v)return"";return /^https?:\/\//i.test(v)?v:"https://"+v};
@@ -581,6 +607,7 @@ function renderDetail(force){
   if(!force&&sig===detailSig)return;
   const ae=document.activeElement;
   if(!force&&ae&&ae.id==="d-notes"&&ae.dataset.id===l.id)return;
+  if(!force&&selectingIn(el))return;
   detailSig=sig;
   const st=l.status||"new",conf=CONF[l.confidence]||CONF.manual,dis=canWrite?"":" disabled";
   const chips=contactRows(l).filter(r=>r[1]||r[3]).map(([k,v,href,pri])=>{
@@ -613,7 +640,8 @@ function renderDetail(force){
    '<section class="sec"><h4>Сообщение для первого контакта</h4>'+
      '<div class="msg-bar">'+(hasRu?'<div class="seg"><button type="button" data-lang="main" aria-pressed="'+(!showRu)+'">Для отправки ('+esc(l.pitch_lang||"EN")+')</button><button type="button" data-lang="ru" aria-pressed="'+showRu+'">Перевод (RU)</button></div>':'')+
      '<button type="button" class="btn small primary" data-copy="'+esc(msg)+'">Скопировать текст</button></div>'+
-     '<div class="msg main" id="d-msg">'+(msg?esc(msg):'<span class="hint">Текста пока нет.</span>')+'</div>'+
+     '<div class="msg main" id="d-msg"'+(msg?' data-selall="1" title="Нажмите, чтобы выделить весь текст"':'')+'>'+(msg?esc(msg):'<span class="hint">Текста пока нет.</span>')+'</div>'+
+     (msg?'<div class="msg-foot"><span class="hint">Нажмите на текст, чтобы выделить его целиком</span><button type="button" class="btn small primary" data-copy="'+esc(msg)+'">Скопировать текст</button></div>':'')+
      (l.caveat?'<div class="warnbox"><b>Проверьте перед отправкой</b>'+esc(l.caveat)+'</div>':'')+
      '<div class="gen" id="d-gen" hidden><label class="hint" for="g-lang">Язык</label><input id="g-lang" value="'+esc(l.pitch_lang==="RU"?"русский":"English")+'"><button type="button" class="btn small" id="g-run">Новый вариант (ИИ)</button><button type="button" class="btn small" id="g-stop" hidden>Стоп</button></div>'+
      '<div class="gen-out" id="g-out"></div></section>'+
@@ -696,7 +724,7 @@ function followUps(l){
 function followHtml(l){
   const v=followUps(l);if(!v.length)return"";
   const other=!FU[String(l.pitch_lang||"RU").toUpperCase()];
-  return sec("Повторное сообщение",'<div class="fu">'+v.map(([t,x])=>'<div class="fu-item"><div class="fu-top"><b>'+esc(t)+'</b><button type="button" class="btn small" data-copy="'+esc(x)+'">Скопировать</button></div><div class="msg small">'+esc(x)+'</div></div>').join("")+'</div>'+
+  return sec("Повторное сообщение",'<div class="fu">'+v.map(([t,x])=>'<div class="fu-item"><div class="fu-top"><b>'+esc(t)+'</b><button type="button" class="btn small" data-copy="'+esc(x)+'">Скопировать</button></div><div class="msg small" data-selall="1">'+esc(x)+'</div></div>').join("")+'</div>'+
     (other?'<div class="hint" style="margin-top:6px">Шаблон на английском. Если клиент пишет на другом языке, переведите перед отправкой.</div>':''));
 }
 
@@ -875,6 +903,7 @@ document.addEventListener("click",e=>{
   const t=e.target;
   const tab=t.closest("[data-tab]");if(tab){setTab(tab.dataset.tab);return}
   const cp=t.closest("[data-copy]");if(cp){copy(cp.dataset.copy);return}
+  const sa=t.closest("[data-selall]");if(sa){const s=document.getSelection();if(!s||s.isCollapsed||!sa.contains(s.anchorNode))selectAllIn(sa);return}
   const sg=t.closest("[data-seg]");if(sg){setSeg(sg.dataset.seg);return}
   const f=t.closest("[data-f]");if(f){const v=f.dataset.f;S.fStatus=(S.fStatus===v&&v!=="")?"":v;renderStats();renderChips();renderList();return}
   const card=t.closest(".card");if(card){select(card.dataset.id,"click");return}
