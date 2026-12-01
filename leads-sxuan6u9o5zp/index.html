@@ -324,6 +324,49 @@ table.tt{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric
 .how h3{margin:0 0 7px;font-size:15px}
 .how-lead{max-width:70ch;color:var(--muted);margin:0 0 14px}
 
+/* ---------- dense view: one row per lead ---------- */
+.split.dense{grid-template-columns:minmax(0,1fr)}
+.split.dense .list{gap:4px}
+.drow{border-radius:10px;display:flex;align-items:center;box-shadow:none}
+.drow::before{top:7px;bottom:7px}
+.drow:hover{transform:none;background:var(--surface2)}
+.drow .card-main,.dh-g{display:grid;grid-template-columns:50px minmax(0,1.45fr) minmax(0,1.15fr) 118px 122px 136px 92px;align-items:center;gap:12px;padding:7px 8px 7px 15px;min-width:0}
+.drow .card-main{flex:1}
+html.bulk-on .drow .card-main{grid-template-columns:20px 50px minmax(0,1.45fr) minmax(0,1.15fr) 118px 122px 136px 92px}
+.drow .card-main>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-name{font-weight:600;font-size:14px}
+.d-loc{color:var(--muted);font-size:12.5px;display:flex;align-items:center;gap:6px}
+.d-loc .cc{flex:none}
+.d-loc i{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.drow .badge,.drow .due,.drow .pill{font-size:10.5px}
+.d-none{color:var(--faint)}
+.d-qc{flex:none;width:112px;display:flex;justify-content:flex-end;padding-right:8px}
+.d-qc .qc{width:28px;height:28px;border-radius:8px}
+.d-qc .qc svg{width:15px;height:15px}
+.dhead{display:flex;align-items:center;border:1px solid transparent;padding-bottom:2px}
+.dhead .dh-g{flex:1;padding-block:2px}
+.dh-qc{width:112px;flex:none;text-align:right;padding-right:10px}
+.dh-g span,.dh-g button,.dh-qc{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh-g button{border:0;background:none;padding:0;cursor:pointer;text-align:left}
+.dh-g button:hover,.dh-g button[aria-pressed="true"]{color:var(--accent)}
+html.bulk-on .dh-g{grid-template-columns:20px 50px minmax(0,1.45fr) minmax(0,1.15fr) 118px 122px 136px 92px}
+@media (max-width:1180px){
+  .drow .card-main,.dh-g{grid-template-columns:50px minmax(0,1.4fr) minmax(0,1fr) 112px 122px}
+  html.bulk-on .drow .card-main,html.bulk-on .dh-g{grid-template-columns:20px 50px minmax(0,1.4fr) minmax(0,1fr) 112px 122px}
+  .d-site,.d-own,.dh-site,.dh-own{display:none}
+}
+@media (max-width:700px){
+  .dhead{display:none}
+  .drow .card-main{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n s" "l d";gap:2px 10px;padding:8px 6px 8px 14px}
+  html.bulk-on .drow .card-main{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"c n s" "c l d"}
+  .drow .ck{grid-area:c;align-self:center}
+  .d-name{grid-area:n}.d-loc{grid-area:l}.d-st{grid-area:s;justify-self:end}.d-due{grid-area:d;justify-self:end}
+  .d-fitc,.d-due .d-none{display:none}
+  .d-qc{width:auto;padding-right:6px;gap:4px}
+  .d-qc .qcs{gap:4px}
+  .d-qc .qc{width:30px;height:30px}
+}
+
 /* ---------- own templates ---------- */
 .tpl{display:flex;flex-direction:column;gap:14px}
 .tpl-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
@@ -629,7 +672,7 @@ const STATUS=[["new","Новый"],["contacted","Написали"],["replied","
 const SLABEL=Object.fromEntries(STATUS);
 const WORKING=["contacted","replied","demo"];
 const CONF={site:["Проверено на сайте","ok"],listing:["Из стороннего источника","warn"],unverified:["Нужна проверка","bad"],manual:["Добавлено менеджером","info"]};
-const S={leads:[],loaded:false,sel:null,tab:"base",q:"",fStatus:"",fNiche:"",fCountry:"",fSvc:"",seg:(()=>{try{return localStorage.getItem("spectre-leads-seg")||""}catch(_){return""}})(),sort:"fit",view:(()=>{try{const v=localStorage.getItem("spectre-leads-view");return ["grid","board"].includes(v)?v:"list"}catch(_){return"list"}})(),lang:"main",gen:{text:"",busy:false,ctl:null}};
+const S={leads:[],loaded:false,sel:null,tab:"base",q:"",fStatus:"",fNiche:"",fCountry:"",fSvc:"",seg:(()=>{try{return localStorage.getItem("spectre-leads-seg")||""}catch(_){return""}})(),sort:"fit",view:(()=>{try{const v=localStorage.getItem("spectre-leads-view");return ["grid","board","dense"].includes(v)?v:"list"}catch(_){return"list"}})(),lang:"main",gen:{text:"",busy:false,ctl:null}};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -897,9 +940,9 @@ function qcHtml(l,wide){
   const what=(l.status||"new")==="new"?"первое сообщение":"повторное сообщение";
   return(wide?"":'<span class="qcs">')+q.map(([k,href])=>'<a class="qc '+k+(wide?' wide':'')+'" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" data-qc="'+esc(l.id)+'" title="Скопировать '+what+' и открыть '+QN[k]+'" aria-label="Скопировать '+what+' и открыть '+QN[k]+'">'+QI[k]+(wide?'<span>'+QN[k]+'</span>':'')+'</a>').join("")+(wide?"":'</span>');
 }
-const VIEW_ICONS={board:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="4.5" height="16" rx="1.4"/><rect x="9.75" y="4" width="4.5" height="11" rx="1.4"/><rect x="16" y="4" width="4.5" height="7" rx="1.4"/></svg>',list:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',grid:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>'};
-function applyView(){const sp=$("split");sp.classList.toggle("grid",S.view==="grid");sp.classList.toggle("board",S.view==="board");sp.classList.toggle("drawer",S.view!=="list");$("view-base").classList.toggle("board-on",S.view==="board")}
-function setView(v){S.view=["grid","board"].includes(v)?v:"list";try{localStorage.setItem("spectre-leads-view",S.view)}catch(_){}applyView();$("split").classList.remove("open");renderStats();renderChips();renderList()}
+const VIEW_ICONS={dense:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 9.7h16M4 14.3h16M4 19h16"/></svg>',board:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="4.5" height="16" rx="1.4"/><rect x="9.75" y="4" width="4.5" height="11" rx="1.4"/><rect x="16" y="4" width="4.5" height="7" rx="1.4"/></svg>',list:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',grid:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>'};
+function applyView(){const sp=$("split");sp.classList.toggle("grid",S.view==="grid");sp.classList.toggle("board",S.view==="board");sp.classList.toggle("dense",S.view==="dense");sp.classList.toggle("drawer",S.view!=="list");$("view-base").classList.toggle("board-on",S.view==="board")}
+function setView(v){S.view=["grid","board","dense"].includes(v)?v:"list";try{localStorage.setItem("spectre-leads-view",S.view)}catch(_){}applyView();$("split").classList.remove("open");renderStats();renderChips();renderList()}
 function closeDrawer(){$("split").classList.remove("open");const c=$("list").querySelector('.card[data-id="'+CSS.escape(S.sel||"")+'"] .card-main');if(c)c.focus({preventScroll:true})}
 const NEXT_ST={new:"contacted",contacted:"replied",replied:"demo",demo:"won"};
 function kcardHtml(l){
@@ -909,6 +952,21 @@ function kcardHtml(l){
     '<span class="meta">'+(cc?'<span class="cc" title="'+esc(l.country)+'">'+cc+'</span>':'')+'<span class="loc">'+esc([l.niche,l.city].filter(Boolean).join(" · "))+'</span></span>'+
     (siteBadge(l)?'<span class="tags">'+siteBadge(l)+'</span>':'')+'</button>'+
     '<div class="card-bot">'+dueBadge(l)+ownerTag(l)+(nx?'<button type="button" class="kmv" data-mv="'+nx+'" title="Перевести в «'+esc(SLABEL[nx])+'»"'+dis+'>→ '+esc(SLABEL[nx])+'</button>':'')+qcHtml(l)+'</div></div>';
+}
+function drowHtml(l){
+  const st=l.status||"new",cc=CC[l.country]||"",loc=[l.niche,l.city].filter(Boolean).join(" · ");
+  return'<div class="card drow st-'+st+pickCls(l)+'" data-id="'+esc(l.id)+'" aria-current="'+(l.id===S.sel)+'"><button type="button" class="card-main"'+pickAria(l)+' title="'+esc(l.name+(loc?" · "+loc:""))+'">'+pickBox()+
+    '<span class="d-fitc">'+fitDots(l.fit)+'</span><span class="d-name">'+esc(l.name)+'</span>'+
+    '<span class="d-loc">'+(cc?'<span class="cc">'+cc+'</span>':'')+'<i>'+esc(loc)+'</i></span>'+
+    '<span class="d-site">'+(siteBadge(l)||'<span class="d-none">—</span>')+'</span>'+
+    '<span class="d-st"><span class="pill st">'+esc(SLABEL[st]||st)+'</span></span>'+
+    '<span class="d-due">'+(dueBadge(l)||'<span class="d-none">—</span>')+'</span>'+
+    '<span class="d-own">'+(ownerTag(l)||'<span class="d-none">—</span>')+'</span></button>'+
+    '<div class="d-qc">'+qcHtml(l)+'</div></div>';
+}
+function dheadHtml(){
+  const sb=(k,t,c)=>'<button type="button" class="'+c+'" data-dsort="'+k+'" aria-pressed="'+(S.sort===k)+'" title="Сортировать">'+t+(S.sort===k?' ↓':'')+'</button>';
+  return'<div class="dhead" aria-hidden="false"><div class="dh-g">'+(B.on?'<span></span>':'')+sb("fit","Сила","dh-fit")+sb("name","Лид","dh-name")+'<span>Ниша, город</span><span class="dh-site">Сайт</span><span>Статус</span>'+sb("next","Написать","dh-next")+'<span class="dh-own">Ведёт</span></div><span class="dh-qc">Чат</span></div>';
 }
 function boardHtml(v){
   return'<div class="board" id="board">'+STATUS.map(([k,t])=>{
@@ -933,11 +991,12 @@ function renderList(){
   const v=visible(),el=$("list");
   if(!S.loaded){el.innerHTML='<div class="empty"><b>Загружаю базу</b>Лиды появятся через секунду.</div>';return}
   if(!S.leads.length){el.innerHTML='<div class="empty"><b>База пока пуста</b>Нажмите «+ Лид», чтобы добавить первого.</div>';return}
-  const vt='<span class="vt" role="group" aria-label="Вид">'+[["list","Список"],["grid","Сетка"],["board","Воронка"]].map(([k,t])=>'<button type="button" data-view="'+k+'" aria-pressed="'+(S.view===k)+'" title="'+t+'" aria-label="'+t+'">'+VIEW_ICONS[k]+'</button>').join("")+'</span>';
+  const vt='<span class="vt" role="group" aria-label="Вид">'+[["list","Список"],["dense","Плотный список"],["grid","Сетка"],["board","Воронка"]].map(([k,t])=>'<button type="button" data-view="'+k+'" aria-pressed="'+(S.view===k)+'" title="'+t+'" aria-label="'+t+'">'+VIEW_ICONS[k]+'</button>').join("")+'</span>';
   const head='<div class="list-head"><span class="cnt">Показано <b>'+v.length+'</b> из '+base().length+'</span><button type="button" class="btn small bulk-btn" id="bulk-toggle" aria-pressed="'+B.on+'" title="Клавиша V">'+(B.on?'Готово':'Выбрать')+'</button><span class="kbd-hint"><kbd>↑</kbd> <kbd>↓</kbd> листать · <kbd>/</kbd> поиск · <kbd>C</kbd> копировать · <kbd>N</kbd> следующий</span>'+vt+'</div>';
   if(!v.length){el.innerHTML=head+'<div class="empty"><b>Ничего не найдено</b>Сбросьте фильтры или измените запрос.</div>';return}
   renderBulk();
   if(S.view==="board"){el.innerHTML=head+boardHtml(v);return}
+  if(S.view==="dense"){el.innerHTML=head+dheadHtml()+v.map(drowHtml).join("");return}
   el.innerHTML=head+v.map(l=>{
     const st=l.status||"new",need=arr(l.needs)[0]||"",cc=CC[l.country]||"";
     const sb=siteBadge(l),sv=servicesOf(l);
@@ -1585,6 +1644,7 @@ document.addEventListener("click",e=>{
     if(!F.open&&l.id!==S.sel)setTimeout(()=>select(l.id,"click"),400);
     return;
   }
+  const ds=t.closest("[data-dsort]");if(ds){S.sort=ds.dataset.dsort;const fs=$("f-sort");if(fs)fs.value=S.sort;renderList();return}
   const vw=t.closest("[data-view]");if(vw){setView(vw.dataset.view);return}
   const mv=t.closest("[data-mv]");if(mv){const c=mv.closest(".card");if(c&&!mv.disabled)moveTo(c.dataset.id,mv.dataset.mv);return}
   if(t===$("split")&&$("split").classList.contains("drawer")&&$("split").classList.contains("open")){closeDrawer();return}
