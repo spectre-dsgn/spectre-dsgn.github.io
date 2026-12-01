@@ -338,6 +338,64 @@ table.tt{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:99px;font-size:13px;font-weight:500;z-index:30;max-width:calc(100% - 32px);box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
 .toast[hidden]{display:none}
 
+/* ---------- focus mode: one lead at a time ---------- */
+html.focus-on,html.focus-on body{overflow:hidden}
+.focus{position:fixed;inset:0;z-index:18;overflow-y:auto;overscroll-behavior:contain;
+  background:radial-gradient(900px 500px at 80% -10%,var(--bg-glow1),transparent 60%),var(--bg);
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.f-in{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.f-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.f-top h2{margin:0;font-family:var(--font-display);font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-right:auto}
+.f-top h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--accent-soft)}
+.f-prog .bar{min-width:60px}
+.f-prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);flex:1 1 260px;min-width:0}
+.f-prog b{color:var(--ink);font-family:var(--font-display);font-size:16px}
+.f-close{width:38px;height:38px;border-radius:11px;border:1px solid var(--line2);background:var(--surface2);cursor:pointer;font-size:18px;line-height:1;display:grid;place-items:center;flex:none}
+.f-close:hover{border-color:var(--accent)}
+.f-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.f-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--grad)}
+.f-kind{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
+.f-kind.fu{color:var(--warn)}
+.f-card h3{margin:0;font-size:24px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;text-wrap:balance}
+.f-card .meta{color:var(--muted);margin-top:4px}
+.f-card .tags{margin-top:10px}
+.f-other{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
+.f-other span{overflow-wrap:anywhere}
+.f-bar{position:fixed;left:0;right:0;bottom:0;z-index:19;background:var(--rail);border-top:1px solid var(--line);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.f-bar-in{max-width:780px;margin:0 auto;display:grid;grid-template-columns:auto auto auto auto minmax(0,1fr);grid-template-areas:"qc skip lost repl done";gap:8px;align-items:center}
+.f-bar-in.noqc{grid-template-areas:"skip skip lost repl done"}
+.f-qc{grid-area:qc;display:flex}.f-qc .qcs{margin:0}
+#f-skip{grid-area:skip}#f-lost{grid-area:lost}#f-replied{grid-area:repl}#f-done{grid-area:done}
+.f-qc .qc{width:44px;height:44px;border-radius:12px}.f-qc .qc svg{width:21px;height:21px}
+.f-bar .btn{justify-content:center;padding:11px 14px}
+.f-bar .btn.primary{font-size:15px}
+.f-bar .btn.primary.nudge{animation:nudge 1.1s ease-in-out 3;box-shadow:0 0 0 4px var(--accent-soft),0 8px 22px -10px rgba(124,108,255,.8)}
+@keyframes nudge{50%{transform:scale(1.04)}}
+.f-warn summary{cursor:pointer;list-style:none}
+.f-warn summary::-webkit-details-marker{display:none}
+.f-warn summary b{display:inline;margin:0}
+.f-warn summary::after{content:" · показать";font-size:12px;opacity:.8}
+.f-warn[open] summary::after{content:" · скрыть"}
+.f-warn[open] summary{margin-bottom:4px}
+.f-hint{font-size:12px;color:var(--muted);text-align:center}
+.ask{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:31;width:min(520px,calc(100% - 32px));
+  background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:12px 14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ask p{margin:0;flex:1 1 220px;font-size:14px}
+.ask p b{overflow-wrap:anywhere}
+.ask .row{display:flex;gap:8px}
+@media (max-width:900px){
+  .ask{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  .f-bar-in{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"qc done done" "skip lost repl"}
+  .f-bar-in.noqc{grid-template-areas:"done done done" "skip lost repl"}
+  .actions-plan .btn{white-space:nowrap;padding-inline:10px}
+  .f-card{padding:16px}
+  .f-card h3{font-size:21px}
+  .plan .actions-plan{flex:1 1 100%}
+  .plan .actions-plan .btn{flex:1 1 0;justify-content:center}
+}
+.actions-plan{display:flex;gap:8px;flex-wrap:wrap}
+
 /* ---------- grid view with drawer (desktop only) ---------- */
 @media (min-width:901px){
   .split.grid{grid-template-columns:minmax(0,1fr)}
@@ -381,7 +439,7 @@ table.tt{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric
   .stat b{font-size:19px}
   .stat span{font-size:9.5px;letter-spacing:.05em}
   .tgrid{grid-template-columns:minmax(0,1fr)}
-  .plan #btn-next{flex:1 1 100%;justify-content:center}
+  
   .two{grid-template-columns:minmax(0,1fr)}
   .fgrid{grid-template-columns:minmax(0,1fr)}
   .qc{width:36px;height:36px}
@@ -467,6 +525,8 @@ table.tt{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric
     </div>
   </div>
 </div>
+<div class="focus" id="focus" role="dialog" aria-modal="true" aria-label="Режим обработки" hidden></div>
+<div class="ask" id="ask" role="alertdialog" aria-label="Отметить статус" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -850,7 +910,8 @@ function renderPlan(){
     '<select id="plan-goal" aria-label="Цель на день">'+goals.map(g=>'<option value="'+g+'"'+(g===goal?' selected':'')+'>'+g+'</option>').join("")+'</select>'+
     '<span class="bar" role="img" aria-label="Выполнено '+pct+'%"><i style="width:'+pct+'%"></i></span>'+(n>=goal?'<span class="pill ok">План выполнен</span>':'')+'</div>'+
     '<span class="due-n">Повторных на сегодня: <b>'+due+'</b></span>'+
-    '<button type="button" class="btn primary" id="btn-next" title="Клавиша N">Следующий лид →</button>';
+    '<span class="actions-plan"><button type="button" class="btn" id="btn-next" title="Клавиша N">Следующий лид →</button>'+
+    '<button type="button" class="btn primary" id="btn-focus" title="Клавиша F">Режим обработки</button></span>';
 }
 function nextLead(){
   const due=myDue().filter(l=>l.id!==S.sel).sort((a,b)=>dueIn(a)-dueIn(b)||(b.fit||0)-(a.fit||0));
@@ -967,7 +1028,7 @@ function onNotes(e){
 
 /* ---------- how-to tab ---------- */
 const HOW=[
- ["Как работать с базой",["Полоса «Сегодня написали» сверху: ваш план на день. Цель выберите сами, счётчик растёт, когда вы ставите статус «Написали». Кнопка «Следующий лид» (клавиша N) сначала открывает ваших клиентов, которым пора написать повторно, потом лучший новый лид в выбранном направлении, которого никто не взял.","В карточке блок «Повторное сообщение»: готовый текст на языке клиента. Для «Написали» два варианта (через 3 и через 7 дней), для «Ответили», «Демо отправлено» и «Отказ» свой. Скопируйте и при необходимости поправьте под переписку.","Самый верхний переключатель делит базу на два направления: «Укр / Ру» (пишем на украинском или русском) и «Зарубежные» (пишем на английском или языке страны). Выбор запоминается. Фильтр «Все услуги» показывает лидов под конкретную услугу: сайт, лендинг, автоматизация, монтаж Reels и т. д.","Сверху счётчики и фильтры по статусам. «Написать сегодня» показывает всех, кому пора написать повторно; просроченные помечены красным.","Статус меняйте кнопками в карточке. «Написали» сам ставит напоминание через 3 дня, «Ответили» через 2. Дату можно поменять или убрать.","«Взять себе», чтобы двое не писали одному клиенту. Фильтр «Мои» показывает ваших лидов.","Блок «Какой концепт показать»: прямая ссылка на подходящий концепт и готовая фраза для второго сообщения.","Клавиши: ↑ ↓ (или J K) переключают лидов, / открывает поиск, C копирует текст сообщения, Esc закрывает окно.","Жёлтый блок «Проверьте перед отправкой»: что не подтверждено. Прочитайте его до отправки."]],
+ ["Как работать с базой",["«Режим обработки» (клавиша F): лиды по одному на весь экран. Сначала те, кому пора написать повторно, потом новые. Нажмите кнопку Telegram, WhatsApp или Instagram: текст скопируется и откроется чат. Вернувшись, нажмите «Написал» (или Enter), и сразу откроется следующий. «Пропустить» убирает лида до следующего входа в режим.","Кнопки мессенджеров есть и на карточках в списке. Когда вы возвращаетесь из чата, страница спросит, написали ли вы, и одним нажатием поставит статус и напоминание.","Полоса «Сегодня написали» сверху: ваш план на день. Цель выберите сами, счётчик растёт, когда вы ставите статус «Написали». Кнопка «Следующий лид» (клавиша N) сначала открывает ваших клиентов, которым пора написать повторно, потом лучший новый лид в выбранном направлении, которого никто не взял.","В карточке блок «Повторное сообщение»: готовый текст на языке клиента. Для «Написали» два варианта (через 3 и через 7 дней), для «Ответили», «Демо отправлено» и «Отказ» свой. Скопируйте и при необходимости поправьте под переписку.","Самый верхний переключатель делит базу на два направления: «Укр / Ру» (пишем на украинском или русском) и «Зарубежные» (пишем на английском или языке страны). Выбор запоминается. Фильтр «Все услуги» показывает лидов под конкретную услугу: сайт, лендинг, автоматизация, монтаж Reels и т. д.","Сверху счётчики и фильтры по статусам. «Написать сегодня» показывает всех, кому пора написать повторно; просроченные помечены красным.","Статус меняйте кнопками в карточке. «Написали» сам ставит напоминание через 3 дня, «Ответили» через 2. Дату можно поменять или убрать.","«Взять себе», чтобы двое не писали одному клиенту. Фильтр «Мои» показывает ваших лидов.","Блок «Какой концепт показать»: прямая ссылка на подходящий концепт и готовая фраза для второго сообщения.","Клавиши: ↑ ↓ (или J K) переключают лидов, / открывает поиск, C копирует текст сообщения, Esc закрывает окно.","Жёлтый блок «Проверьте перед отправкой»: что не подтверждено. Прочитайте его до отправки."]],
  ["Сигналы, что человеку нужна ваша услуга",["Скоро открытие или недавно открылись: нет логотипа, сайта, прайса.","Вместо сайта ссылка на Linktree, Taplink или WhatsApp в шапке профиля.","Запись и заказы идут вручную в директе или по телефону.","Сайт без цены, без мобильной версии, с битыми ссылками и опечатками.","Открыли вторую точку или франшизу, а сайт описывает одну.","Публичная заявка на площадке: ищут разработчика бота, дизайнера, моушн-дизайнера."]],
  ["Первое сообщение",["До 80 слов, как живой человек: без поздравлений и без подписи с именем. Одна наблюдаемая проблема.","Без вопроса «можно прислать?». Пишите так: могу на днях прислать демо-версию, если интересно.","В конце две ссылки: пример работы (скажите, что это тоже демо) и концепт-сайт https://spectreportfolio.github.io/#/ с десятью примерами под разные бизнесы, где можно вписать название заведения.","Демо делайте до ответа, 15-30 минут на мокап. Это ваш главный аргумент.","Цену в первом сообщении не называйте.","Повтор через 3 и через 7 дней, новым углом: показать готовый мокап или концепт под их нишу.","Язык переписки как у клиента. Для местных бизнесов это язык страны."]],
  ["Google Maps",["Запрос «ниша + район», фильтр по рейтингу от 4.3.","Берите карточки без сайта или с сайтом на конструкторе, которому больше 3-4 лет.","Мало отзывов и высокий рейтинг: бизнес молодой и растёт.","Контакты в карточке публичные: телефон, сайт, ссылки на соцсети."]],
@@ -1058,11 +1119,104 @@ function exportCsv(){
   exportFile("spectre-leads.csv","﻿"+[head.map(q).join(","),...rows].join("\r\n"));
 }
 
+/* ---------- focus mode and "did you write?" ---------- */
+const F={open:false,id:null,skip:new Set(),done:new Set()};
+function focusQueue(){
+  const ok=l=>!F.skip.has(l.id)&&!F.done.has(l.id)&&!takenByOther(l);
+  const due=myDue().filter(ok).sort((a,b)=>dueIn(a)-dueIn(b)||(b.fit||0)-(a.fit||0));
+  const fresh=visible().filter(l=>(l.status||"new")==="new"&&ok(l));
+  const seen=new Set(due.map(l=>l.id));
+  return due.concat(fresh.filter(l=>!seen.has(l.id)));
+}
+function openFocus(){
+  F.open=true;F.skip.clear();F.done.clear();F.id=null;
+  const cur=curLead();if(cur&&focusQueue().some(l=>l.id===cur.id))F.id=cur.id;
+  $("focus").hidden=false;document.documentElement.classList.add("focus-on");
+  renderFocus();
+}
+function closeFocus(){
+  F.open=false;$("focus").hidden=true;document.documentElement.classList.remove("focus-on");
+  if(F.id&&S.leads.some(l=>l.id===F.id)){S.sel=F.id;renderList();renderDetail(true)}
+}
+function focusNext(){F.id=null;renderFocus();$("focus").scrollTop=0}
+function dayCount(){return dayLog().ids.filter(id=>S.leads.some(l=>l.id===id&&(l.status||"new")!=="new")).length}
+function focusProg(){
+  const goal=Number(lsr("spectre-leads-goal",20))||20,n=dayCount(),pct=Math.min(100,Math.round(100*n/goal));
+  return'<span>Сегодня написали <b>'+n+'</b> из '+goal+'</span><span class="bar" role="img" aria-label="Выполнено '+pct+'%"><i style="width:'+pct+'%"></i></span>';
+}
+function renderFocus(){
+  const el=$("focus");if(!F.open)return;
+  const q=focusQueue();
+  let l=F.id&&S.leads.find(x=>x.id===F.id);
+  if(!l||F.done.has(l.id)){l=q[0]||null;F.id=l?l.id:null}
+  const left=q.filter(x=>!l||x.id!==l.id).length;
+  const top='<div class="f-top"><h2>Режим обработки</h2><div class="f-prog" id="f-prog">'+focusProg()+'</div><button type="button" class="f-close" id="f-close" title="Закрыть (Esc)" aria-label="Закрыть режим обработки">✕</button></div>';
+  if(!l){
+    el.innerHTML='<div class="f-in">'+top+'<div class="empty"><b>Очередь пуста</b>В этом направлении и фильтрах больше некому писать. Пропущенные вернутся в очередь, если открыть режим заново.</div></div>';
+    return;
+  }
+  const st=l.status||"new",isNew=st==="new",txt=quickText(l),dis=canWrite?"":" disabled";
+  const c=l.contacts||{},other=[["Email",c.email],["Тел.",c.phone],["Сайт",l.website]].filter(x=>x[1]);
+  const kind=isNew?"Новый лид · первое сообщение":"Пора написать повторно · "+(SLABEL[st]||st)+(dueIn(l)<0?" · просрочено "+(-dueIn(l))+" дн.":"");
+  el.innerHTML='<div class="f-in">'+top+
+    '<article class="f-card st-'+st+'"><div class="f-kind'+(isNew?'':' fu')+'">'+esc(kind)+'</div>'+
+      '<h3>'+esc(l.name)+'</h3><div class="meta">'+esc([l.niche,l.city,l.country].filter(Boolean).join(" · "))+'</div>'+
+      '<div class="tags">'+siteBadge(l)+servicesOf(l).map(x=>'<span class="svc">'+esc(x)+'</span>').join("")+'</div>'+
+      (l.caveat?'<details class="warnbox f-warn"><summary><b>Проверьте перед отправкой</b></summary>'+esc(l.caveat)+'</details>':'')+
+      '<section class="sec"><h4>'+(isNew?'Сообщение':'Повторное сообщение')+'</h4>'+
+        (txt?'<div class="msg main" data-selall="1">'+esc(txt)+'</div><div class="msg-foot"><span class="hint">Нажмите на текст, чтобы выделить его целиком</span><button type="button" class="btn small" data-copy="'+esc(txt)+'">Скопировать текст</button></div>':'<span class="hint">Текста нет, откройте карточку лида.</span>')+
+        (quickLinks(l).length?'<div class="qrow"><span class="hint">Скопировать текст и открыть чат</span>'+qcHtml(l,true)+'</div>':'<div class="qrow"><span class="hint">Мессенджеров нет. Напишите по контактам ниже.</span></div>')+
+        (other.length?'<div class="f-other">'+other.map(([k,v])=>'<span>'+k+': '+esc(v)+'</span>').join("")+'</div>':'')+
+      '</section>'+(l.fitWhy?'<div class="why-box"><b>Почему стоит написать</b>'+esc(l.fitWhy)+'</div>':'')+'</article>'+
+    '<div class="f-hint">В очереди ещё '+left+'. Клавиши: <kbd>Enter</kbd> написал · <kbd>→</kbd> пропустить · <kbd>Esc</kbd> выйти</div>'+
+    '</div>'+
+    '<div class="f-bar"><div class="f-bar-in'+(quickLinks(l).length?'':' noqc')+'">'+(quickLinks(l).length?'<span class="f-qc">'+qcHtml(l)+'</span>':'')+
+      '<button type="button" class="btn" id="f-skip">Пропустить</button>'+
+      '<button type="button" class="btn" id="f-lost"'+dis+'>Отказ</button>'+
+      '<button type="button" class="btn" id="f-replied"'+dis+'>Ответили</button>'+
+      '<button type="button" class="btn primary'+(S.pend&&S.pend.id===l.id?' nudge':'')+'" id="f-done"'+dis+'>✓ '+(isNew?'Написал':'Написал повторно')+'</button>'+
+    '</div></div>';
+}
+function markWritten(l){
+  const st=l.status||"new";
+  if(st==="new"){setStatus(l,"contacted");return}
+  logContacted(l.id);
+  const d=addDays(st==="contacted"?4:3);
+  save(l.id,{next:d}).then(()=>toast("Отмечено. Следующее напоминание "+dm(d))).catch(writeFail);
+}
+function focusAct(kind){
+  const l=F.id&&S.leads.find(x=>x.id===F.id);if(!l)return;
+  if(kind==="skip"){F.skip.add(l.id);focusNext();return}
+  if(!canWrite){toast("Нет прав на изменение");return}
+  if(kind==="done")markWritten(l);
+  if(kind==="replied")setStatus(l,"replied");
+  if(kind==="lost")setStatus(l,"lost");
+  if(S.pend&&S.pend.id===l.id)hideAsk();
+  F.done.add(l.id);focusNext();
+}
+/* after a messenger link: ask on return */
+S.pend=null;
+function showAsk(){
+  const p=S.pend;if(!p)return;
+  const l=S.leads.find(x=>x.id===p.id);
+  if(!l||Date.now()-p.at>30*60e3||(l.status||"new")!==p.st){hideAsk();return}
+  if(F.open&&F.id===l.id){const b=$("f-done");if(b){b.classList.remove("nudge");void b.offsetWidth;b.classList.add("nudge")}return}
+  const isNew=p.st==="new";
+  const a=$("ask");
+  a.innerHTML='<p>'+(isNew?'Написали':'Написали повторно')+' <b>«'+esc(shortName(l)||l.name)+'»</b>? Отмечу статус и напоминание.</p><span class="row"><button type="button" class="btn small primary" id="ask-yes">Да, написал</button><button type="button" class="btn small" id="ask-no">Нет</button></span>';
+  a.hidden=false;
+}
+function hideAsk(){S.pend=null;$("ask").hidden=true}
+function onReturn(){if(document.visibilityState==="visible"&&S.pend&&Date.now()-S.pend.at>1200)showAsk()}
+document.addEventListener("visibilitychange",onReturn);
+window.addEventListener("focus",onReturn);
+
 /* ---------- wiring ---------- */
 function renderAll(force){
   $("tab-team").hidden=!isOwnerView();
   $("split").classList.toggle("grid",S.view==="grid");
   renderPlan();renderSeg();renderStats();renderChips();renderFilters();renderList();renderDetail(force);
+  if(F.open){const fp=$("f-prog");if(fp)fp.innerHTML=focusProg();if(!F.id||!S.leads.some(l=>l.id===F.id))renderFocus()}
   if(S.tab==="team")renderTeam();
 }
 function setTab(t){
@@ -1080,7 +1234,8 @@ document.addEventListener("click",e=>{
     const l=S.leads.find(x=>x.id===qc.dataset.qc);if(!l)return;
     const txt=quickText(l),k=[...qc.classList].find(c=>QN[c]);
     if(txt)copy(txt,"Текст скопирован, вставьте его в чат "+(QN[k]||""));
-    if(l.id!==S.sel)setTimeout(()=>select(l.id,"click"),400);
+    S.pend={id:l.id,st:l.status||"new",at:Date.now()};$("ask").hidden=true;
+    if(!F.open&&l.id!==S.sel)setTimeout(()=>select(l.id,"click"),400);
     return;
   }
   const vw=t.closest("[data-view]");if(vw){setView(vw.dataset.view);return}
@@ -1100,6 +1255,14 @@ document.addEventListener("click",e=>{
     const id=S.sel;deleteLead(id).then(()=>{S.sel=null;$("split").classList.remove("open");toast("Удалено")}).catch(writeFail);return
   }
   if(t.id==="btn-next"){nextLead();return}
+  if(t.id==="btn-focus"){openFocus();return}
+  if(t.id==="f-close"){closeFocus();return}
+  if(t.id==="f-skip"){focusAct("skip");return}
+  if(t.id==="f-done"){focusAct("done");return}
+  if(t.id==="f-replied"){focusAct("replied");return}
+  if(t.id==="f-lost"){focusAct("lost");return}
+  if(t.id==="ask-yes"){const l=S.pend&&S.leads.find(x=>x.id===S.pend.id);hideAsk();if(l){if(!canWrite){toast("Нет прав на изменение");return}markWritten(l);if(F.open&&F.id===l.id){F.done.add(l.id);focusNext()}}return}
+  if(t.id==="ask-no"){hideAsk();return}
   if(t.id==="g-run"){const l=curLead();if(l&&sample)genPitch(l);return}
   if(t.id==="g-stop"){S.gen.ctl&&S.gen.ctl.abort();return}
   if(t.id==="btn-add"){if(canAdd())openAdd();return}
@@ -1122,7 +1285,17 @@ document.addEventListener("input",e=>{
   onNotes(e);
 });
 document.addEventListener("keydown",e=>{
+  if(F.open){
+    const tg0=e.target;if(tg0&&tg0.closest&&tg0.closest("input,textarea,select"))return;
+    if(e.key==="Escape"){e.preventDefault();closeFocus();return}
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key==="ArrowRight"){e.preventDefault();focusAct("skip");return}
+    if(e.key==="Enter"&&!(tg0&&tg0.closest&&tg0.closest("button,a"))){e.preventDefault();focusAct("done");return}
+    if(/^[cс]$/i.test(e.key)){const l=F.id&&S.leads.find(x=>x.id===F.id);if(l&&quickText(l))copy(quickText(l));return}
+    return;
+  }
   if(e.key==="Escape"){
+    if(!$("ask").hidden){hideAsk();return}
     if(!$("overlay").hidden){$("overlay").hidden=true;return}
     if($("split").classList.contains("grid")&&$("split").classList.contains("open")&&matchMedia("(min-width:901px)").matches){closeDrawer();return}
     if(document.activeElement&&document.activeElement.id==="f-q"){document.activeElement.blur();return}
@@ -1136,6 +1309,7 @@ document.addEventListener("keydown",e=>{
   if(k==="ArrowUp"||/^[kл]$/i.test(k)){e.preventDefault();move(-1);return}
   if(/^[cс]$/i.test(k)){const l=curLead();if(l&&currentMsg(l))copy(currentMsg(l));return}
   if(/^[nт]$/i.test(k)){e.preventDefault();nextLead();return}
+  if(/^[fа]$/i.test(k)){e.preventDefault();openFocus();return}
 });
 
 /* ==ADAPTER== standalone page: lead data is baked in; statuses go to the team Google Sheet when SYNC_URL is set, otherwise to this browser. */
