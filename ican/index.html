@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Can — детский клуб выходного дня · Лимассол</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Детский клуб выходного дня I Can в Лимассоле. Выберите субботу и часы, внесите предоплату — место за ребёнком закреплено.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#e3eaf0; --bg2:#cdd8e2;
+  --cream:#f5f0e7; --cream2:#ebe4d7;
+  --ink:#131820; --mute:#5d6875; --line:rgba(19,24,32,.14);
+  --blue:#1f5eff; --blue-d:#1746c9; --sun:#ffc531; --coral:#ff6a4a;
+  --r:28px;
+  --display:"Unbounded",system-ui,sans-serif;
+  --body:"Onest",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:linear-gradient(180deg,var(--bg1),var(--bg2) 60%,var(--bg1));line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+
+/* NAV */
+.nav{position:sticky;top:14px;z-index:50;display:flex;justify-content:center;margin-top:18px}
+.nav-in{display:flex;align-items:center;gap:28px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(40,60,90,.08)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:-2px}
+.nav-links{display:flex;gap:24px;font-size:15px;color:#333c48}
+.nav-links a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;transition:transform .18s,background .18s,box-shadow .18s;box-shadow:0 8px 20px rgba(31,94,255,.28)}
+.btn:hover{background:var(--blue-d);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn .arr{transition:transform .18s}
+.btn:hover .arr{transform:translateX(3px)}
+.btn.ghost{background:rgba(255,255,255,.7);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.ghost:hover{background:#fff}
+.btn.big{padding:17px 30px;font-size:17px}
+
+/* HERO */
+.hero{position:relative;padding-top:26px}
+.stage{position:relative;height:610px}
+.giant{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-family:var(--display);font-weight:800;font-size:clamp(110px,25.5vw,318px);line-height:.9;letter-spacing:-.03em;white-space:nowrap;background:linear-gradient(180deg,#fff 12%,rgba(255,255,255,.12) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;pointer-events:none}
+.kid{z-index:2;position:absolute;left:50%;bottom:-6px;width:min(760px,96%);transform:translateX(-50%);mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 52% at 50% 50%,#000 62%,transparent 100%);filter:saturate(1.15) contrast(1.04);animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateX(-50%) translateY(-10px)}}
+.float{position:absolute;z-index:3}
+.f-left{left:0;top:230px;width:210px;background:var(--cream);border-radius:22px;padding:74px 20px 20px;box-shadow:0 20px 40px rgba(40,60,90,.1)}
+.f-left p{font-size:15.5px;line-height:1.35;color:#333c48}
+.f-left .bar{height:4px;width:54px;border-radius:4px;background:var(--sun);margin-top:16px}
+.sunball{position:absolute;left:22px;top:-46px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff3b8,var(--sun) 46%,#f29a1a);box-shadow:0 18px 30px rgba(242,154,26,.35);display:grid;place-items:center;font-size:44px}
+.pill{left:59%;top:214px;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(255,255,255,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9)}
+.avs{display:flex}
+.avs span{width:34px;height:34px;border-radius:50%;border:2px solid #fff;margin-left:-10px;display:grid;place-items:center;font-size:17px}
+.avs span:first-child{margin-left:0}
+.pill b{font-family:var(--display);font-weight:600;color:var(--blue);font-size:19px;line-height:1;display:block}
+.pill small{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tickets{right:0;top:262px;width:270px;height:250px}
+.tk{position:absolute;left:0;right:0;display:flex;flex-direction:column;justify-content:flex-start;border-radius:18px;padding:14px 18px;text-align:left;box-shadow:0 14px 30px rgba(20,30,50,.16);transition:transform .25s}
+.tk:hover{transform:translateY(-6px)}
+.tk .row{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.tk1{top:0;background:var(--ink);color:#fff;height:120px}
+.tk2{top:46px;background:var(--cream);height:120px}
+.tk3{top:92px;background:linear-gradient(135deg,#2f6bff,#1746c9);color:#fff;height:158px}
+.tk3 h4{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.15;margin:16px 0 14px}
+.tk3 .meta{width:100%;display:flex;justify-content:space-between;font-size:12px;opacity:.9}
+.tk3 .meta b{display:block;font-size:14px}
+.wire{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+.base{position:relative;z-index:4;display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:18px;align-items:end;margin-top:-40px}
+.card{background:var(--cream);border-radius:var(--r);padding:26px}
+.base .card{min-height:214px}
+.b-left{clip-path:polygon(0 0,74% 0,100% 100%,0 100%);padding-right:90px}
+.b-right{clip-path:polygon(26% 0,100% 0,100% 100%,0 100%);padding-left:96px}
+.dots{display:flex;gap:6px;margin-bottom:18px}
+.dots i{width:22px;height:22px;border-radius:50%;background:var(--ink)}
+.dots i+i{background:var(--blue)}
+.b-left p{color:#4a5461;font-size:16px;max-width:250px}
+.ulink{display:inline-block;margin-top:16px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.ulink:hover{color:var(--blue)}
+.b-mid{text-align:center;padding-bottom:16px}
+.b-mid h1{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.7vw,33px);line-height:1.08;text-transform:uppercase;letter-spacing:-.01em;margin-top:18px;color:var(--ink)}
+.b-mid .sub{font-size:14px;color:#3c4653;margin-top:10px}
+.tag{display:inline-block;padding:6px 14px;border:1px solid var(--ink);border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.stat{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.stat b{font-family:var(--display);font-weight:600;font-size:44px;color:var(--blue);line-height:1;letter-spacing:-.03em}
+.stat span{font-size:15px;line-height:1.25;color:#4a5461}
+
+/* SECTIONS */
+section{padding:96px 0 0}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.2vw,50px);line-height:1.05;letter-spacing:-.025em;text-transform:uppercase}
+.lead{color:#4a5461;font-size:18px;max-width:560px;margin-top:16px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+
+/* PROGRAM */
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.day{position:relative;border-radius:var(--r);overflow:hidden;background:var(--cream);display:flex;flex-direction:column;text-align:left;transition:transform .25s,box-shadow .25s}
+.day:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(40,60,90,.16)}
+.day .ph{height:190px;position:relative;overflow:hidden}
+.day .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.day:hover .ph img{transform:scale(1.06)}
+.date{position:absolute;left:14px;top:14px;background:#fff;border-radius:16px;padding:8px 12px;text-align:center;line-height:1}
+.date b{font-family:var(--display);font-weight:800;font-size:24px;display:block}
+.date small{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.left{position:absolute;right:14px;top:14px;background:rgba(19,24,32,.78);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+.left.hot{background:var(--coral)}
+.day .bd{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.day h3{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.2}
+.day ul{list-style:none;margin:14px 0 18px;font-size:14.5px;color:#4a5461;display:grid;gap:7px}
+.day li{display:flex;gap:10px}
+.day li span{font-weight:600;color:var(--ink);min-width:44px;font-variant-numeric:tabular-nums}
+.day .go{margin-top:auto;font-weight:600;color:var(--blue);font-size:15px}
+
+/* WHY */
+.why{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
+.why .photo{grid-row:span 2;border-radius:var(--r);overflow:hidden;min-height:420px;position:relative}
+.why .photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.why .photo .cap{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;padding:14px 18px;font-size:15px}
+.why .card .ic{width:50px;height:50px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:24px;margin-bottom:18px}
+.why .card h3{font-family:var(--display);font-weight:600;font-size:16.5px;line-height:1.2;margin-bottom:8px}
+.why .card p{font-size:15px;color:#4a5461}
+.why .card.dark{background:var(--ink);color:#fff}
+.why .card.dark p{color:#b6c0cc}
+.why .card.dark .ic{background:var(--blue)}
+
+/* BOOKING */
+.book{background:var(--ink);color:#fff;border-radius:40px;padding:44px;display:grid;grid-template-columns:1.45fr 1fr;gap:36px;position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-180px;top:-220px;background:radial-gradient(circle,rgba(31,94,255,.55),transparent 65%);pointer-events:none}
+.book h2{font-size:clamp(26px,3.4vw,40px)}
+.book .eyebrow{color:var(--sun)}
+.step{margin-top:30px}
+.step-t{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;margin-bottom:14px}
+.step-t i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-size:13px;font-weight:700}
+.step-t em{font-style:normal;margin-left:auto;color:#9aa6b4;font-weight:500;font-size:14px}
+.sats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sat{border-radius:18px;padding:14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1);text-align:left;transition:.18s}
+.sat:hover{background:rgba(255,255,255,.12)}
+.sat b{font-family:var(--display);font-weight:800;font-size:22px;display:block;line-height:1.1}
+.sat small{display:block;font-size:12px;color:#9aa6b4;margin-top:2px}
+.sat span{display:block;font-size:13px;margin-top:10px;line-height:1.25}
+.sat u{display:block;text-decoration:none;font-size:12px;margin-top:8px;color:#8fe0a8}
+.sat u.hot{color:#ffa48f}
+.sat[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.sat[aria-pressed=true] small{color:var(--mute)}
+.sat[aria-pressed=true] u{color:#168a45}
+.sat[aria-pressed=true] u.hot{color:#d8431f}
+.hours{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.hr{padding:12px 0;border-radius:12px;background:rgba(255,255,255,.07);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;transition:.15s;border:1.5px solid transparent}
+.hr:hover{border-color:rgba(255,255,255,.4)}
+.hr.on{background:var(--blue)}
+.hr.edge{background:var(--sun);color:var(--ink)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quick button{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:13.5px;transition:.15s}
+.quick button:hover{background:rgba(255,255,255,.12)}
+.hint{font-size:13px;color:#9aa6b4;margin-top:10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld label{display:block;font-size:12.5px;color:#9aa6b4;margin-bottom:6px}
+.fld input{width:100%;padding:13px 15px;border-radius:14px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:15px}
+.fld input::placeholder{color:#6d7885}
+.fld input:focus{outline:none;border-color:var(--blue);background:rgba(255,255,255,.1)}
+.fld input.bad{border-color:var(--coral)}
+.kids{display:flex;align-items:center;gap:12px}
+.kids button{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.1);font-size:20px}
+.kids button:hover{background:rgba(255,255,255,.2)}
+.kids b{font-family:var(--display);font-size:20px;min-width:22px;text-align:center}
+.kids span{font-size:13px;color:#9aa6b4}
+
+.sum{position:relative;background:var(--cream);color:var(--ink);border-radius:28px;padding:26px;align-self:start;position:sticky;top:96px}
+.sum h3{font-family:var(--display);font-weight:600;font-size:17px;margin-bottom:6px}
+.sum .when{font-size:15px;color:#4a5461;padding-bottom:16px;border-bottom:1px dashed rgba(19,24,32,.25);margin-bottom:14px}
+.sum .when b{color:var(--ink);display:block;font-size:17px}
+.ln{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:5px 0;color:#4a5461}
+.ln b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.ln.ok b{color:#168a45}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+.tot span{font-size:15px;font-weight:600}
+.tot b{font-family:var(--display);font-weight:800;font-size:22px}
+.pre{background:#fff;border-radius:18px;padding:16px;margin:16px 0}
+.pre .tot{margin:0;padding:0;border:0}
+.pre .tot b{font-size:32px;color:var(--blue)}
+.pre p{font-size:13px;color:var(--mute);margin-top:6px}
+.sum .btn{width:100%}
+.safe{display:flex;gap:8px;font-size:12.5px;color:var(--mute);margin-top:12px;line-height:1.35}
+.err{color:#d8431f;font-size:13.5px;margin-top:10px;min-height:1em}
+
+/* PRICES */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price{display:flex;flex-direction:column}
+.price h3{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.price .num{font-family:var(--display);font-weight:800;font-size:54px;line-height:1;margin:16px 0 4px;letter-spacing:-.03em}
+.price .num small{font-family:var(--body);font-size:16px;font-weight:500;color:var(--mute);letter-spacing:0}
+.price ul{list-style:none;margin:20px 0 26px;display:grid;gap:10px;font-size:15.5px;color:#3c4653}
+.price li{padding-left:26px;position:relative}
+.price li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:var(--sun)}
+.price .btn{margin-top:auto}
+.price.top{background:var(--blue);color:#fff;box-shadow:0 30px 60px rgba(31,94,255,.3)}
+.price.top h3,.price.top .num small{color:#cfdcff}
+.price.top ul{color:#eaf0ff}
+.price.top .btn{background:#fff;color:var(--blue);box-shadow:none}
+.price.top .badge{align-self:flex-start;background:var(--sun);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;margin-bottom:14px}
+.note{font-size:14.5px;color:#4a5461;margin-top:18px}
+
+/* GALLERY */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:12px}
+.gal div{border-radius:22px;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal div:hover img{transform:scale(1.06)}
+.gal .w2{grid-column:span 2}.gal .h2{grid-row:span 2}
+
+/* REVIEWS + FAQ */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev p{font-size:16.5px;line-height:1.45}
+.rev .who{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:14px;color:var(--mute)}
+.rev .who i{font-style:normal;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:19px}
+.rev .who b{display:block;color:var(--ink);font-size:15px}
+.faq{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:start}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--blue);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:#4a5461;margin-top:12px;max-width:600px}
+
+/* CTA + FOOTER */
+.cta{background:linear-gradient(135deg,#2f6bff,#1746c9);color:#fff;border-radius:40px;padding:64px 44px;text-align:center;position:relative;overflow:hidden}
+.cta .gw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:800;font-size:clamp(120px,24vw,300px);white-space:nowrap;color:rgba(255,255,255,.07);pointer-events:none;line-height:1}
+.cta>*:not(.gw){position:relative}
+.cta p{font-size:18px;color:#dbe5ff;max-width:520px;margin:16px auto 30px}
+.cta .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta .btn{background:#fff;color:var(--blue);box-shadow:none}
+.cta .btn.tg{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+footer{padding:44px 0 110px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.demo{background:rgba(255,255,255,.6);border:1px dashed rgba(19,24,32,.3);border-radius:14px;padding:10px 14px;font-size:13px;max-width:520px}
+
+/* MOBILE BAR */
+.mbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--ink);color:#fff;border-radius:22px;padding:10px 10px 10px 18px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.mbar small{display:block;font-size:11.5px;color:#9aa6b4}
+.mbar b{font-size:15px}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(19,24,32,.6);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.mbox{background:var(--cream);border-radius:30px;padding:34px;width:min(440px,100%);text-align:center;animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.mbox .okc{width:74px;height:74px;border-radius:50%;background:#1eaa59;color:#fff;font-size:36px;display:grid;place-items:center;margin:0 auto 18px}
+.mbox h3{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;line-height:1.1}
+.mbox .tkt{background:#fff;border-radius:18px;padding:16px;margin:20px 0;text-align:left;font-size:15px;display:grid;gap:6px}
+.mbox .tkt div{display:flex;justify-content:space-between;gap:12px;color:var(--mute)}
+.mbox .tkt b{color:var(--ink);text-align:right}
+.mbox p{font-size:14.5px;color:#4a5461}
+.mbox .btn{width:100%;margin-top:18px}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid #dcd5c6;border-top-color:var(--blue);margin:10px auto 20px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+  .nav-links{display:none}
+  .stage{height:520px}
+  .f-left{top:250px;width:180px;padding:60px 16px 16px}
+  .sunball{width:84px;height:84px;font-size:36px;top:-38px}
+  .tickets{width:220px;top:270px;transform:scale(.9);transform-origin:right top}
+  .base{grid-template-columns:1fr 1fr;margin-top:10px}
+  .b-mid{grid-column:1/-1;order:-1;padding-bottom:6px}
+  .b-mid h1{color:var(--ink);text-shadow:none}
+  .b-left,.b-right{clip-path:none;padding:24px}
+  .prog{grid-template-columns:1fr 1fr}
+  .why{grid-template-columns:1fr 1fr}
+  .why .photo{grid-column:1/-1;grid-row:auto;min-height:300px}
+  .book{grid-template-columns:1fr;padding:30px}
+  .sum{position:static}
+  .revs,.prices{grid-template-columns:1fr}
+  .faq{grid-template-columns:1fr;gap:24px}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 28px)}
+  section{padding-top:68px}
+  .nav-in{width:calc(100% - 28px);justify-content:space-between;gap:10px;padding-left:16px}
+  .nav .btn{padding:11px 16px;font-size:14px}
+  .stage{height:430px}
+  .giant{top:20px;font-size:31vw}
+  .kid{width:124%;max-width:none;bottom:0}
+  .f-left,.tickets,.wire{display:none}
+  .pill{left:0;right:auto;top:350px}
+  .base{grid-template-columns:1fr}
+  .base .card{min-height:0}
+  .prog{grid-template-columns:1fr}
+  .why{grid-template-columns:1fr}
+  .book{padding:24px 18px;border-radius:30px}
+  .sats{grid-template-columns:1fr 1fr}
+  .hours{grid-template-columns:repeat(4,1fr)}
+  .fields{grid-template-columns:1fr}
+  .cta{padding:48px 22px;border-radius:30px}
+  .mbar{display:flex}
+  .stat b{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="#top" class="logo" aria-label="I Can Weekend Club">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1f5eff"/><circle cx="27.5" cy="12" r="5" fill="#ffc531"/><path d="M12 28V15.5" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M29 24.2a6.4 6.4 0 1 1-1.2-6.6" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></svg>
+      <span>I Can<small>Weekend Club</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#program">Программа</a>
+      <a href="#why">О клубе</a>
+      <a href="#prices">Цены</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a href="#book" class="btn">Записаться <span class="arr">→</span></a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero wrap">
+  <div class="stage">
+    <div class="giant" aria-hidden="true">I CAN</div>
+    <svg class="wire" viewBox="0 0 1180 610" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M210 470 H330 Q350 470 350 450 V420 Q350 400 370 400 H800 Q820 400 820 380 V270 Q820 250 840 250 H1180" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5"/>
+      <circle cx="350" cy="435" r="13" fill="rgba(31,94,255,.9)" stroke="#fff" stroke-width="1.5"/><circle cx="350" cy="435" r="4.5" fill="#fff"/>
+    </svg>
+    <img class="kid" src="https://images.unsplash.com/photo-1611596534346-94839c5622ab?w=1400&q=80&auto=format" alt="Счастливый ребёнок в прыжке">
+
+    <div class="float f-left">
+      <div class="sunball">☀️</div>
+      <p>Суббота, которую ребёнок ждёт всю неделю. А у вас — день для себя.</p>
+      <div class="bar"></div>
+    </div>
+
+    <div class="float pill">
+      <div class="avs"><span style="background:#ffe1a6">🧒</span><span style="background:#c9dcff">👧</span><span style="background:#ffd0c4">👦</span></div>
+      <div><b>120+</b><small>детей уже с нами</small></div>
+    </div>
+
+    <div class="float tickets">
+      <button class="tk tk1" data-pick="2"><span class="row"><span>Сб · 26 декабря</span><span>9 мест</span></span></button>
+      <button class="tk tk2" data-pick="1"><span class="row"><span>Сб · 19 декабря</span><span style="color:#d8431f">3 места</span></span></button>
+      <button class="tk tk3" data-pick="0">
+        <span class="row"><span>Ближайшая суббота</span><span>I Can</span></span>
+        <h4>Лаборатория юных учёных</h4>
+        <span class="meta"><span>Дата<b>12 декабря</b></span><span>Время<b>10:00–18:00</b></span><span>Мест<b>5 из 14</b></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="base">
+    <div class="card b-left">
+      <div class="dots"><i></i><i></i></div>
+      <p>Клуб выходного дня для детей 4–10 лет в Лимассоле: мастер-классы, игры и новые друзья каждую субботу.</p>
+      <a href="#program" class="ulink">Программа месяца</a>
+    </div>
+    <div class="b-mid">
+      <a href="#book" class="btn big">Выбрать субботу <span class="arr">→</span></a>
+      <h1>Детский клуб<br>выходного дня</h1>
+      <p class="sub">Лимассол · Кипр · каждую субботу 10:00–18:00</p>
+    </div>
+    <div class="card b-right">
+      <span class="tag">Стоимость</span>
+      <div class="stat"><b>€12</b><span>за час в клубе.<br>Весь день — €69</span></div>
+      <a href="#prices" class="ulink">Все цены →</a>
+    </div>
+  </div>
+</div>
+
+<section id="program" class="wrap">
+  <div class="head rv">
+    <div>
+      <div class="eyebrow">Программа на месяц</div>
+      <h2>Каждая суббота —<br>новая тема</h2>
+    </div>
+    <p class="lead">Нажмите на субботу — она сразу попадёт в запись. Останется выбрать часы и внести предоплату.</p>
+  </div>
+  <div class="prog" id="prog"></div>
+</section>
+
+<section id="why" class="wrap">
+  <div class="head rv">
+    <div>
+      <div class="eyebrow">Почему I Can</div>
+      <h2>Родителям спокойно,<br>детям интересно</h2>
+    </div>
+  </div>
+  <div class="why">
+    <div class="photo rv">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1588072432904-843af37f03ed?w=900&q=75&auto=format" alt="Дети рисуют за столом на занятии">
+      <div class="cap"><b>«Я сам!»</b> — главное, что ребёнок уносит из клуба: уверенность, что у него получается.</div>
+    </div>
+    <div class="card rv"><div class="ic">👩‍🏫</div><h3>Педагоги, а не аниматоры</h3><p>С детьми работают преподаватели с профильным образованием и опытом.</p></div>
+    <div class="card dark rv"><div class="ic">🧩</div><h3>Группа до 14 детей</h3><p>Два взрослых на группу — каждому ребёнку хватает внимания.</p></div>
+    <div class="card rv"><div class="ic">🥗</div><h3>Обед и перекусы</h3><p>Домашняя еда, учитываем аллергии и предпочтения.</p></div>
+    <div class="card rv"><div class="ic">📸</div><h3>Фотоотчёт в Telegram</h3><p>В течение дня присылаем фото — вы видите, чем занят ребёнок.</p></div>
+  </div>
+</section>
+
+<section id="book" class="wrap">
+  <div class="book rv">
+    <div>
+      <div class="eyebrow">Запись за 1 минуту</div>
+      <h2>Забронируйте место</h2>
+
+      <div class="step">
+        <div class="step-t"><i>1</i>Выберите субботу</div>
+        <div class="sats" id="sats"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-t"><i>2</i>Выберите часы <em id="rangeLbl"></em></div>
+        <div class="hours" id="hours"></div>
+        <div class="quick">
+          <button data-q="10-13">Утро · 10–13</button>
+          <button data-q="14-18">После обеда · 14–18</button>
+          <button data-q="10-18">Весь день · 10–18</button>
+        </div>
+        <p class="hint">Нажмите на час начала, затем на час окончания. Минимум 2 часа.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-t"><i>3</i>Кто придёт</div>
+        <div class="fields">
+          <div class="fld"><label for="pn">Ваше имя</label><input id="pn" placeholder="Анна" autocomplete="name"></div>
+          <div class="fld"><label for="ph">Телефон или Telegram</label><input id="ph" placeholder="+357 ..." autocomplete="tel"></div>
+          <div class="fld"><label for="cn">Имя и возраст ребёнка</label><input id="cn" placeholder="Миша, 6 лет"></div>
+          <div class="fld"><label>Сколько детей</label>
+            <div class="kids"><button id="km" aria-label="Меньше">−</button><b id="kc">1</b><button id="kp" aria-label="Больше">+</button><span>второму и третьему −15%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sum" aria-live="polite">
+      <h3>Ваша бронь</h3>
+      <div class="when"><b id="sDate"></b><span id="sTheme"></span></div>
+      <div class="ln"><span id="sHrsL"></span><b id="sHrs"></b></div>
+      <div class="ln" id="sKidsRow"><span id="sKidsL"></span><b id="sKids"></b></div>
+      <div class="ln ok" id="sLunch"><span>Обед</span><b>включён</b></div>
+      <div class="tot"><span>Итого</span><b id="sTot"></b></div>
+      <div class="pre">
+        <div class="tot"><span>Предоплата 30%</span><b id="sPre"></b></div>
+        <p id="sRest"></p>
+      </div>
+      <button class="btn big" id="pay">Внести предоплату <span class="arr">→</span></button>
+      <div class="err" id="err" role="alert"></div>
+      <div class="safe">🔒 <span>Оплата картой, Apple Pay или Revolut. Бесплатная отмена за 48 часов — предоплата вернётся полностью.</span></div>
+    </aside>
+  </div>
+</section>
+
+<section id="prices" class="wrap">
+  <div class="head rv">
+    <div>
+      <div class="eyebrow">Цены</div>
+      <h2>Платите только<br>за свои часы</h2>
+    </div>
+    <p class="lead">Чем дольше ребёнок в клубе, тем дешевле час. Материалы для мастер-классов уже в цене.</p>
+  </div>
+  <div class="prices">
+    <div class="card price rv"><h3>Почасово</h3><div class="num">€12 <small>/ час</small></div><ul><li>От 2 часов в любое время</li><li>Игры и свободное творчество</li><li>Перекус и вода</li></ul><a href="#book" class="btn ghost" data-q="10-12">Выбрать часы</a></div>
+    <div class="card price top rv"><span class="badge">Выбирают чаще всего</span><h3>Весь день</h3><div class="num">€69 <small>/ 8 часов</small></div><ul><li>10:00–18:00, час выходит €8,6</li><li>Два мастер-класса по теме дня</li><li>Горячий обед и два перекуса</li><li>Фотоотчёт в Telegram</li></ul><a href="#book" class="btn" data-q="10-18">Забронировать день</a></div>
+    <div class="card price rv"><h3>Полдня</h3><div class="num">€33 <small>/ 3 часа</small></div><ul><li>Утро 10–13 или любые 3 часа</li><li>Один мастер-класс</li><li>Перекус и вода</li></ul><a href="#book" class="btn ghost" data-q="10-13">Выбрать полдня</a></div>
+  </div>
+  <p class="note rv">Скидка 15% на второго и третьего ребёнка из семьи. Абонемент на 4 субботы — €240 вместо €276.</p>
+</section>
+
+<section class="wrap">
+  <div class="head rv"><div><div class="eyebrow">Как проходят субботы</div><h2>Заглянуть внутрь</h2></div></div>
+  <div class="gal rv">
+    <div class="w2 h2"><img loading="lazy" src="https://images.unsplash.com/photo-1780751987564-79489283d67b?w=1000&q=75&auto=format" alt="Дети расписывают керамику"></div>
+    <div><img loading="lazy" src="https://images.unsplash.com/photo-1512253080918-79cf0c2e0650?w=600&q=75&auto=format" alt="Девочка рисует кистью"></div>
+    <div><img loading="lazy" src="https://images.unsplash.com/photo-1763639700458-38a0fd25335d?w=600&q=75&auto=format" alt="Мальчик на подвижной игре"></div>
+    <div class="w2"><img loading="lazy" src="https://images.unsplash.com/photo-1780751379328-9271686e4e06?w=900&q=75&auto=format" alt="Девочки на мастер-классе"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="head rv"><div><div class="eyebrow">Отзывы родителей</div><h2>Говорят мамы и папы</h2></div></div>
+  <div class="revs">
+    <div class="card rev rv"><p>«Сын в пятницу вечером уже спрашивает, во сколько завтра клуб. Раньше суббота была про мультики.»</p><div class="who"><i>👩</i><span><b>Ольга</b>мама Тимура, 6 лет</span></div></div>
+    <div class="card rev rv"><p>«Удобно, что можно взять только утро. Записалась с телефона за минуту, фото присылали весь день.»</p><div class="who"><i>👩‍🦰</i><span><b>Марина</b>мама Евы, 5 лет</span></div></div>
+    <div class="card rev rv"><p>«Дочка стеснительная, но педагоги нашли подход — теперь у неё здесь подружки.»</p><div class="who"><i>👨</i><span><b>Андрей</b>папа Сони, 7 лет</span></div></div>
+  </div>
+</section>
+
+<section id="faq" class="wrap">
+  <div class="faq">
+    <div class="rv"><div class="eyebrow">Вопросы</div><h2>Коротко о главном</h2><p class="lead">Не нашли ответ? Напишите нам в Telegram — отвечаем в течение часа.</p></div>
+    <div class="rv">
+      <details open><summary>Зачем нужна предоплата?</summary><p>Группа маленькая, и предоплата 30% закрепляет место именно за вашим ребёнком. Остаток вы платите в клубе в день посещения.</p></details>
+      <details><summary>Что если планы изменятся?</summary><p>Отмените бронь не позже чем за 48 часов — вернём предоплату полностью или перенесём её на другую субботу.</p></details>
+      <details><summary>С какого возраста можно?</summary><p>С 4 до 10 лет. На занятиях делим детей на младшую и старшую подгруппы.</p></details>
+      <details><summary>Что взять с собой?</summary><p>Сменную одежду, которую не жалко испачкать, и бутылку воды. Всё для творчества и еда уже есть в клубе.</p></details>
+      <details><summary>На каком языке проходят занятия?</summary><p>На русском. Педагоги говорят также на английском и помогут ребёнку освоиться.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cta rv">
+    <div class="gw" aria-hidden="true">I CAN</div>
+    <h2>Места на субботу<br>заканчиваются к четвергу</h2>
+    <p>Забронируйте сейчас — это займёт минуту, а суббота будет свободной.</p>
+    <div class="btns">
+      <a href="#book" class="btn big">Выбрать субботу <span class="arr">→</span></a>
+      <a href="https://t.me/ICan_WeekendClub" target="_blank" rel="noopener" class="btn big tg">Написать в Telegram</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div><b style="color:var(--ink)">I Can Weekend Club</b><br>Лимассол, Кипр · суббота 10:00–18:00<br><a href="https://t.me/ICan_WeekendClub" target="_blank" rel="noopener" style="color:var(--blue)">@ICan_WeekendClub</a></div>
+  <div class="demo">Демо-версия сайта. Цены, программа, отзывы, цифры и фотографии условные — заменим на ваши. Оплата работает в демонстрационном режиме, деньги не списываются.</div>
+</footer>
+</main>
+
+<div class="mbar">
+  <div><small>Ближайшая суббота</small><b>12 декабря · 5 мест</b></div>
+  <a href="#book" class="btn">Записаться</a>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+
+<script>
+const U='https://images.unsplash.com/photo-';
+const SATS=[
+  {d:12,m:'декабря',t:'Лаборатория юных учёных',left:5,img:'1536221993589-9edbbca2c7fc',plan:[['10:00','Сбор, игры-знакомства'],['11:00','Опыты: вулкан и слаймы'],['13:00','Обед'],['15:00','Строим ракету']]},
+  {d:19,m:'декабря',t:'Новогодняя мастерская',left:3,img:'1512253080918-79cf0c2e0650',plan:[['10:00','Сбор, утренний круг'],['11:00','Расписываем игрушки'],['13:00','Обед'],['15:00','Открытки и подарки']]},
+  {d:26,m:'декабря',t:'Кулинарная суббота',left:9,img:'1780751379328-9271686e4e06',plan:[['10:00','Сбор, подвижные игры'],['11:00','Печём имбирные пряники'],['13:00','Обед'],['15:00','Украшаем и упаковываем']]},
+  {d:2,m:'января',t:'Театр и большое приключение',left:12,img:'1763639700458-38a0fd25335d',plan:[['10:00','Сбор, актёрская разминка'],['11:00','Костюмы и декорации'],['13:00','Обед'],['15:00','Квест и спектакль']]}
+];
+const PRICE={2:24,3:33,4:44,5:52,6:58,7:64,8:69};
+const st={sat:0,from:10,to:13,kids:1,picking:false};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const eur=n=>'€'+(Number.isInteger(n)?n:n.toFixed(2).replace('.',','));
+const plural=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
+
+$('#prog').innerHTML=SATS.map((s,i)=>`
+  <button class="day rv" data-pick="${i}">
+    <div class="ph"><img loading="lazy" src="${U+s.img}?w=600&q=75&auto=format" alt="">
+      <div class="date"><b>${s.d}</b><small>${s.m.slice(0,3)} · сб</small></div>
+      <div class="left ${s.left<=3?'hot':''}">${s.left<=3?'Осталось ':''}${s.left} ${plural(s.left,'место','места','мест')}</div>
+    </div>
+    <div class="bd"><h3>${s.t}</h3>
+      <ul>${s.plan.map(p=>`<li><span>${p[0]}</span>${p[1]}</li>`).join('')}</ul>
+      <span class="go">Записаться на ${s.d} ${s.m} →</span>
+    </div>
+  </button>`).join('');
+
+$('#sats').innerHTML=SATS.map((s,i)=>`<button class="sat" data-sat="${i}"><b>${s.d}</b><small>${s.m} · суббота</small><span>${s.t}</span><u class="${s.left<=3?'hot':''}">${s.left<=3?'осталось ':''}${s.left} ${plural(s.left,'место','места','мест')}</u></button>`).join('');
+let h='';for(let i=10;i<18;i++)h+=`<button class="hr" data-h="${i}">${i}:00</button>`;
+$('#hours').innerHTML=h;
+
+function render(){
+  const s=SATS[st.sat], hrs=st.to-st.from;
+  $$('.sat').forEach((b,i)=>b.setAttribute('aria-pressed',i==st.sat));
+  $$('.hr').forEach(b=>{const x=+b.dataset.h;b.classList.toggle('on',x>=st.from&&x<st.to);b.classList.toggle('edge',st.picking&&x==st.from)});
+  const one=PRICE[hrs]||hrs*12, extra=(st.kids-1)*one*.85, tot=Math.round((one+extra)*100)/100, pre=Math.ceil(tot*.3);
+  $('#rangeLbl').textContent=st.picking?'выберите час окончания':`${st.from}:00 – ${st.to}:00`;
+  $('#sDate').textContent=`Суббота, ${s.d} ${s.m}`;
+  $('#sTheme').textContent=s.t;
+  $('#sHrsL').textContent=`${st.from}:00–${st.to}:00 · ${hrs} ${plural(hrs,'час','часа','часов')}`;
+  $('#sHrs').textContent=eur(one);
+  $('#sKidsRow').style.display=st.kids>1?'flex':'none';
+  $('#sKidsL').textContent=`Ещё ${st.kids-1} ${plural(st.kids-1,'ребёнок','ребёнка','детей')} (−15%)`;
+  $('#sKids').textContent=eur(Math.round(extra*100)/100);
+  $('#sLunch').style.display=(st.from<=13&&st.to>=14&&hrs>=5)?'flex':'none';
+  $('#sTot').textContent=eur(tot);
+  $('#sPre').textContent=eur(pre);
+  $('#sRest').textContent=`Остаток ${eur(Math.round((tot-pre)*100)/100)} — в клубе в день посещения.`;
+  $('#kc').textContent=st.kids;
+  st.calc={tot,pre};
+}
+function setRange(a,b){st.from=a;st.to=b;st.picking=false;render()}
+
+document.addEventListener('click',e=>{
+  const pick=e.target.closest('[data-pick]');
+  if(pick){st.sat=+pick.dataset.pick;render();$('#book').scrollIntoView();return}
+  const sat=e.target.closest('[data-sat]');
+  if(sat){st.sat=+sat.dataset.sat;render();return}
+  const q=e.target.closest('[data-q]');
+  if(q){const[a,b]=q.dataset.q.split('-').map(Number);setRange(a,b);return}
+  const hr=e.target.closest('.hr');
+  if(hr){const x=+hr.dataset.h;
+    if(!st.picking){st.from=x;st.to=Math.min(x+2,18);if(st.to-st.from<2)st.from=16;st.picking=true;render()}
+    else{let a=Math.min(st.from,x),b=Math.max(st.from,x)+1;if(b-a<2){b=Math.min(a+2,18);a=b-2}setRange(a,b)}
+  }
+});
+$('#km').onclick=()=>{st.kids=Math.max(1,st.kids-1);render()};
+$('#kp').onclick=()=>{st.kids=Math.min(3,st.kids+1);render()};
+
+const modal=$('#modal'),mbox=$('#mbox');
+$('#pay').onclick=()=>{
+  const req=['#pn','#ph','#cn'].map($);let bad=false;
+  req.forEach(i=>{const b=!i.value.trim();i.classList.toggle('bad',b);bad=bad||b});
+  if(bad){$('#err').textContent='Заполните имя, контакт и имя ребёнка — так мы подтвердим бронь.';req.find(i=>!i.value.trim()).focus();return}
+  $('#err').textContent='';
+  const s=SATS[st.sat];
+  mbox.innerHTML=`<div class="spin"></div><h3>Переходим к оплате</h3><p style="margin-top:10px">В рабочей версии здесь откроется защищённая страница банка.</p>`;
+  modal.classList.add('open');
+  setTimeout(()=>{
+    mbox.innerHTML=`<div class="okc">✓</div><h3>Место за вами!</h3>
+    <div class="tkt"><div>Дата<b>Суббота, ${s.d} ${s.m}</b></div><div>Тема<b>${s.t}</b></div><div>Время<b>${st.from}:00–${st.to}:00</b></div><div>Детей<b>${st.kids}</b></div><div>Предоплата<b>${eur(st.calc.pre)}</b></div></div>
+    <p>Подтверждение и адрес клуба пришлём в Telegram. <br><small>Это демо — оплата не списана.</small></p>
+    <button class="btn" id="mclose">Отлично</button>`;
+    $('#mclose').onclick=()=>modal.classList.remove('open');$('#mclose').focus();
+  },1500);
+};
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+$$('.fld input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('bad')));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+render();
+</script>
+</body>
+</html>
